@@ -1,0 +1,1 @@
+$(document).ready(function(){$(".cmp-social-share").each(function(){$(this).find(".cmp-social-share__button").each(function(){var a=$(this).attr("href")+window.location.href;$(this).attr("href",a)})})});

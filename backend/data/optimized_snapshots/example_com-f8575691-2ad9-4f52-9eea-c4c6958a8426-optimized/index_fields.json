@@ -1,0 +1,32 @@
+{
+  "url": "https://example.com",
+  "title": "Example Domain",
+  "title_length": 14,
+  "meta_description": "",
+  "meta_description_length": 0,
+  "canonical_url": "",
+  "robots_meta": "",
+  "h1_tags": [
+    "Example Domain"
+  ],
+  "h2_tags": [],
+  "h3_tags": [],
+  "duplicate_h1": false,
+  "heading_hierarchy_issues": false,
+  "word_count": 19,
+  "body_text_snippet": "Example Domain This domain is for use in documentation examples without needing permission. Avoid use in operations. Learn more",
+  "images": [],
+  "missing_alt_count": 0,
+  "internal_links": [],
+  "external_links": [
+    "https://iana.org/domains/example"
+  ],
+  "schema_markup": [],
+  "open_graph": {},
+  "twitter_card": {},
+  "lang_attribute": "en",
+  "viewport_meta": "width=device-width, initial-scale=1",
+  "page_speed_hint": "1641ms",
+  "raw_html_path": "crawled_sites\\example_com.html",
+  "structured_fields_path": "crawled_sites\\example_com_fields.json"
+}

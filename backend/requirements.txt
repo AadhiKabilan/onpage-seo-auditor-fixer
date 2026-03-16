@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+pydantic
+beautifulsoup4
+lxml
+requests
+playwright
+sentence-transformers
+reportlab
+aiohttp
+aiofiles
+sse-starlette
+httpx

@@ -1,0 +1,448 @@
+{
+    "version": "1.0",
+    "title": "SEO Audit Scoring Standards",
+    "description": "Scoring methodology, metrics, weights, grade thresholds, and reference standards used by the SEO Auditor.",
+    "scoring_formula": {
+        "description": "Each category starts at its max weighted points. Issues deduct points based on severity, impact score, and category importance. Bonuses (canonical, OG tags, schema, lang) add up to 2.3 points max.",
+        "formula": "Score = Σ(category_earned_points) + bonuses, capped at 100",
+        "deduction_formula": "deduction = DEDUCTION_BASE × max_points × (impact/10) × SEV_FACTOR[severity] × importance_multiplier",
+        "constants": {
+            "DEDUCTION_BASE": 0.75,
+            "SEV_FACTOR": {
+                "critical": 1.0,
+                "warning": 0.65,
+                "info": 0.25
+            }
+        }
+    },
+    "grade_scale": [
+        {
+            "grade": "A+",
+            "range": "90–100",
+            "label": "Excellent",
+            "color": "#10B981"
+        },
+        {
+            "grade": "A",
+            "range": "80–89",
+            "label": "Great",
+            "color": "#10B981"
+        },
+        {
+            "grade": "B",
+            "range": "70–79",
+            "label": "Good",
+            "color": "#84CC16"
+        },
+        {
+            "grade": "C",
+            "range": "60–69",
+            "label": "Fair",
+            "color": "#F59E0B"
+        },
+        {
+            "grade": "D",
+            "range": "50–59",
+            "label": "Poor",
+            "color": "#F97316"
+        },
+        {
+            "grade": "F",
+            "range": "0–49",
+            "label": "Critical",
+            "color": "#EF4444"
+        }
+    ],
+    "categories": [
+        {
+            "name": "Title Tag",
+            "weight": 15,
+            "importance_multiplier": 1.4,
+            "importance_level": "critical",
+            "rationale": "The page title is the single strongest on-page SEO signal. Google uses it for ranking and it directly determines click-through rate in SERPs.",
+            "checks": [
+                {
+                    "id": "title_missing",
+                    "description": "Title tag absent",
+                    "severity": "critical",
+                    "impact": 10
+                },
+                {
+                    "id": "title_too_short",
+                    "description": "Title < 10 chars",
+                    "severity": "warning",
+                    "impact": 6
+                },
+                {
+                    "id": "title_too_long",
+                    "description": "Title > 60 chars",
+                    "severity": "warning",
+                    "impact": 5
+                },
+                {
+                    "id": "title_duplicate_h1",
+                    "description": "Title identical to H1",
+                    "severity": "info",
+                    "impact": 3
+                }
+            ],
+            "references": [
+                "Google Search Quality Evaluator Guidelines §4.1",
+                "Moz On-Page Ranking Factors Study 2021"
+            ]
+        },
+        {
+            "name": "Meta Description",
+            "weight": 10,
+            "importance_multiplier": 1.2,
+            "importance_level": "high",
+            "rationale": "Not a direct ranking factor but strongly influences CTR. A compelling description within 150–160 characters improves organic traffic.",
+            "checks": [
+                {
+                    "id": "meta_missing",
+                    "description": "Meta description absent",
+                    "severity": "critical",
+                    "impact": 8
+                },
+                {
+                    "id": "meta_too_short",
+                    "description": "Meta < 50 chars",
+                    "severity": "warning",
+                    "impact": 5
+                },
+                {
+                    "id": "meta_too_long",
+                    "description": "Meta > 160 chars (truncated)",
+                    "severity": "warning",
+                    "impact": 4
+                }
+            ],
+            "references": [
+                "Google developer docs — meta description best practices",
+                "Backlinko SERP CTR Study 2023"
+            ]
+        },
+        {
+            "name": "Headings",
+            "weight": 12,
+            "importance_multiplier": 1.2,
+            "importance_level": "high",
+            "rationale": "H1–H6 structure communicates topic hierarchy to search engines and screen readers. A single, keyword-rich H1 is essential; skipped heading levels confuse crawlers.",
+            "checks": [
+                {
+                    "id": "h1_missing",
+                    "description": "No H1 tag",
+                    "severity": "critical",
+                    "impact": 9
+                },
+                {
+                    "id": "h1_duplicate",
+                    "description": "Multiple H1 tags",
+                    "severity": "warning",
+                    "impact": 6
+                },
+                {
+                    "id": "heading_skip",
+                    "description": "Heading hierarchy skipped",
+                    "severity": "warning",
+                    "impact": 5
+                },
+                {
+                    "id": "h1_too_long",
+                    "description": "H1 > 70 chars",
+                    "severity": "info",
+                    "impact": 2
+                }
+            ],
+            "references": [
+                "W3C HTML Specification §4.3.11",
+                "WCAG 2.1 Success Criterion 1.3.1"
+            ]
+        },
+        {
+            "name": "Content",
+            "weight": 20,
+            "importance_multiplier": 1.4,
+            "importance_level": "critical",
+            "rationale": "Content depth, word count, and semantic richness are the strongest long-term ranking signals. Thin content (<300 words) is a primary target of Google Panda/Helpful Content updates.",
+            "checks": [
+                {
+                    "id": "thin_content",
+                    "description": "Word count < 300",
+                    "severity": "critical",
+                    "impact": 9
+                },
+                {
+                    "id": "low_content",
+                    "description": "Word count 300–499",
+                    "severity": "warning",
+                    "impact": 5
+                },
+                {
+                    "id": "keyword_stuffing",
+                    "description": "Keyword density > 4%",
+                    "severity": "warning",
+                    "impact": 7
+                },
+                {
+                    "id": "no_paragraphs",
+                    "description": "No <p> tags found",
+                    "severity": "critical",
+                    "impact": 8
+                }
+            ],
+            "references": [
+                "Google Helpful Content System documentation",
+                "Backlinko 11.8M Google results study 2020"
+            ]
+        },
+        {
+            "name": "Images",
+            "weight": 8,
+            "importance_multiplier": 1.0,
+            "importance_level": "standard",
+            "rationale": "Images without alt attributes harm accessibility and miss keyword signals for image search. Large unoptimised images hurt Core Web Vitals (LCP).",
+            "checks": [
+                {
+                    "id": "img_missing_alt",
+                    "description": "Images missing alt text",
+                    "severity": "warning",
+                    "impact": 7
+                },
+                {
+                    "id": "img_all_missing",
+                    "description": "All images lack alt text",
+                    "severity": "critical",
+                    "impact": 9
+                },
+                {
+                    "id": "large_images",
+                    "description": "No optimised image formats",
+                    "severity": "info",
+                    "impact": 3
+                }
+            ],
+            "references": [
+                "WCAG 2.1 Success Criterion 1.1.1",
+                "Google Image SEO Best Practices"
+            ]
+        },
+        {
+            "name": "Links",
+            "weight": 8,
+            "importance_multiplier": 1.0,
+            "importance_level": "standard",
+            "rationale": "Internal links distribute PageRank and aid crawlability. Pages with zero internal links are isolated from the site's link graph.",
+            "checks": [
+                {
+                    "id": "no_internal_links",
+                    "description": "No internal links found",
+                    "severity": "warning",
+                    "impact": 6
+                },
+                {
+                    "id": "broken_links",
+                    "description": "Broken anchor hrefs",
+                    "severity": "warning",
+                    "impact": 5
+                },
+                {
+                    "id": "no_anchor_text",
+                    "description": "Links with empty text",
+                    "severity": "info",
+                    "impact": 3
+                }
+            ],
+            "references": [
+                "Moz Internal Linking Guide",
+                "Google Search documentation — internal linking"
+            ]
+        },
+        {
+            "name": "Technical",
+            "weight": 17,
+            "importance_multiplier": 1.4,
+            "importance_level": "critical",
+            "rationale": "Technical signals (viewport, lang, robots, canonical, HTTPS, page speed) are prerequisite for indexing and mobile-first ranking. Missing viewport meta disqualifies mobile ranking.",
+            "checks": [
+                {
+                    "id": "no_viewport",
+                    "description": "Missing viewport meta tag",
+                    "severity": "critical",
+                    "impact": 10
+                },
+                {
+                    "id": "no_lang",
+                    "description": "Missing lang attribute",
+                    "severity": "warning",
+                    "impact": 5
+                },
+                {
+                    "id": "no_canonical",
+                    "description": "Missing canonical URL",
+                    "severity": "warning",
+                    "impact": 6
+                },
+                {
+                    "id": "robots_noindex",
+                    "description": "robots meta = noindex",
+                    "severity": "critical",
+                    "impact": 10
+                },
+                {
+                    "id": "slow_page",
+                    "description": "Page load > 3000ms",
+                    "severity": "warning",
+                    "impact": 7
+                },
+                {
+                    "id": "no_https",
+                    "description": "Page served over HTTP",
+                    "severity": "critical",
+                    "impact": 10
+                }
+            ],
+            "references": [
+                "Google Core Web Vitals documentation",
+                "Google Mobile-First Indexing guide",
+                "W3C HTML lang attribute spec"
+            ]
+        },
+        {
+            "name": "Schema",
+            "weight": 5,
+            "importance_multiplier": 1.0,
+            "importance_level": "standard",
+            "rationale": "JSON-LD structured data enables rich results (stars, FAQ, breadcrumbs) in SERPs, increasing CTR by 20–30% on average.",
+            "checks": [
+                {
+                    "id": "no_schema",
+                    "description": "No structured data (JSON-LD)",
+                    "severity": "info",
+                    "impact": 4
+                },
+                {
+                    "id": "invalid_schema",
+                    "description": "Invalid JSON-LD syntax",
+                    "severity": "warning",
+                    "impact": 5
+                }
+            ],
+            "references": [
+                "Schema.org vocabulary",
+                "Google Rich Results documentation",
+                "W3C Data on the Web Best Practices"
+            ]
+        },
+        {
+            "name": "Semantic Relevance",
+            "weight": 5,
+            "importance_multiplier": 1.2,
+            "importance_level": "high",
+            "rationale": "Topical coherence between title, H1, meta description, and body text signals semantic relevance. Mismatches indicate keyword stuffing or thin content.",
+            "checks": [
+                {
+                    "id": "low_semantic_sim",
+                    "description": "Title–content similarity < 0.3",
+                    "severity": "warning",
+                    "impact": 6
+                },
+                {
+                    "id": "no_og_tags",
+                    "description": "No Open Graph tags",
+                    "severity": "info",
+                    "impact": 3
+                }
+            ],
+            "references": [
+                "Google BERT/Helpful Content System",
+                "Open Graph Protocol (ogp.me)",
+                "Twitter Card documentation"
+            ]
+        }
+    ],
+    "bonuses": [
+        {
+            "id": "schema_present",
+            "description": "Structured data present",
+            "points": 1.0
+        },
+        {
+            "id": "og_title_present",
+            "description": "Open Graph tags present",
+            "points": 0.5
+        },
+        {
+            "id": "canonical_set",
+            "description": "Canonical URL defined",
+            "points": 0.5
+        },
+        {
+            "id": "lang_set",
+            "description": "Language attribute set",
+            "points": 0.3
+        }
+    ],
+    "references": [
+        {
+            "id": "moz-opf",
+            "name": "Moz On-Page Ranking Factors Study (2021)",
+            "url": "https://moz.com/search-ranking-factors",
+            "relevance": "Primary source for category weights and importance multipliers"
+        },
+        {
+            "id": "backlinko-study",
+            "name": "Backlinko 11.8M Google Results Study (2020)",
+            "url": "https://backlinko.com/search-engine-ranking",
+            "relevance": "Statistical basis for content length, title, and technical checks"
+        },
+        {
+            "id": "google-sqeg",
+            "name": "Google Search Quality Evaluator Guidelines (2022)",
+            "url": "https://static.googleusercontent.com/media/guidelines.raterhub.com/en//searchqualityevaluatorguidelines.pdf",
+            "relevance": "Defines E-E-A-T, page quality, and content depth expectations"
+        },
+        {
+            "id": "ahrefs-checklist",
+            "name": "Ahrefs On-Page SEO Checklist",
+            "url": "https://ahrefs.com/blog/on-page-seo/",
+            "relevance": "Practical checklist cross-validated against our detection rules"
+        },
+        {
+            "id": "wcag21",
+            "name": "WCAG 2.1 — Web Content Accessibility Guidelines",
+            "url": "https://www.w3.org/TR/WCAG21/",
+            "relevance": "Alt text, heading structure, and language checks"
+        },
+        {
+            "id": "cwv",
+            "name": "Google Core Web Vitals",
+            "url": "https://web.dev/vitals/",
+            "relevance": "Page speed, LCP, CLS, and FID thresholds"
+        },
+        {
+            "id": "w3c-html",
+            "name": "W3C HTML Living Standard",
+            "url": "https://html.spec.whatwg.org/",
+            "relevance": "Canonical parsing rules for semantic HTML elements"
+        },
+        {
+            "id": "schema-org",
+            "name": "Schema.org Vocabulary",
+            "url": "https://schema.org/",
+            "relevance": "JSON-LD structured data types and validation"
+        },
+        {
+            "id": "google-mobile",
+            "name": "Google Mobile-First Indexing Guide",
+            "url": "https://developers.google.com/search/mobile-sites/mobile-first-indexing",
+            "relevance": "Viewport meta requirement for mobile ranking"
+        },
+        {
+            "id": "ogp",
+            "name": "Open Graph Protocol (ogp.me)",
+            "url": "https://ogp.me/",
+            "relevance": "OG tag syntax and social sharing optimisation"
+        }
+    ]
+}

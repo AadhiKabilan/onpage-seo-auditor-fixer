@@ -1,0 +1,23 @@
+@media screen and (max-width:991.9px){.cmp-language-dropdown{margin:auto}
+}
+.cmp-language-dropdown__content{font-weight:600;font-size:1.2rem;position:relative;display:flex;justify-content:center;width:fit-content;padding:1.2rem 0;line-height:1.6}
+.cmp-language-dropdown__content>select{background-color:transparent}
+.cmp-language-dropdown__content:hover,.cmp-language-dropdown__content:focus{cursor:pointer}
+.cmp-language-dropdown__content:hover .tooltip,.cmp-language-dropdown__content:focus .tooltip{display:inline-block !important}
+.cmp-language-dropdown__items{position:relative;z-index:1;margin:0}
+.cmp-language-dropdown__items li{z-index:5;padding:0;position:relative}
+.cmp-language-dropdown__items li:before{content:none}
+.cmp-language-dropdown__items li>a{font-size:1.2rem;padding:0 1.5rem;text-decoration:none;display:block;text-align:center}
+.cmp-language-dropdown__items li + li{margin-top:2rem}
+.cmp-language-dropdown__items .selected-language{opacity:.5}
+.cmp-language-dropdown__current-language{cursor:pointer;line-height:1.6;text-decoration:none;z-index:11}
+.cmp-language-dropdown__current-language::after{transition:color .25s;font-family:'icomoon';content:"\f107";margin-left:.5rem}
+.cmp-language-dropdown .tooltip{position:absolute;display:none;box-shadow:0 0 10px 2px rgba(0,0,0,0.3);background-color:white;top:4.8rem;z-index:1000;width:auto;padding-top:3rem;padding-bottom:3rem}
+.cmp-language-dropdown .tooltip.bottom:before{border-bottom:calc(1.5rem * .8) solid #fff;border-left:calc(1.5rem * .8) solid transparent;border-right:calc(1.5rem * 0.8) solid transparent}
+.cmp-language-dropdown .tooltip.top{top:-1.5rem}
+.cmp-language-dropdown .tooltip.top:before{border-top:calc(1.5rem * .8) solid #fff;border-left:calc(1.5rem * .8) solid transparent;border-right:calc(1.5rem * 0.8) solid transparent}
+@media screen and (max-width:767px){.cmp-language-dropdown .tooltip:before{position:absolute;z-index:0;left:50%;top:100%;transform:translate(-50%,0);width:0;height:0;content:""}
+.cmp-language-dropdown .tooltip.bottom{top:calc(100% + 1.5rem);-webkit-transform:translate(-50%,0);-ms-transform:translate(-50%,0);transform:translate(-50%,0)}
+.cmp-language-dropdown .tooltip.bottom:before{top:0;-webkit-transform:translate(-50%,-100%);-ms-transform:translate(-50%,-100%);transform:translate(-50%,-100%)}
+}
+.cmp-language-dropdown .tooltip:after{content:'';top:-2rem;bottom:0;right:0;left:0;position:absolute;z-index:0}

@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <!-- SEO: Meta Description & Keywords -->
+    <meta name="description" content="Star Scans & Labs – Leading diagnostic centre in Chitlapakkam (Chromepet), Chennai. 128‑slice CT scan, digital X‑ray, Doppler ultrasound, pathology & 24/7 emergency scanning. Book online or call +91‑96779‑20916." />
+    <meta name="keywords" content="Scan centre Chennai, Diagnostic centre Chromepet, Chitlapakkam CT scan, X-ray centre near me, Pathology lab Chennai, 24/7 emergency diagnostics, Health checkup Chennai" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://www.starscansandlabs.com/" />
+    <link rel="icon" type="image/png" href="favicon-16x16.png">
+    <link rel="icon" type="image/png" href="favicon-32x32.png">
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type"        content="website" />
+    <meta property="og:title"       content="Star Scans & Labs – Premier Scan Centre in Chromepet, Chennai" />
+    <meta property="og:description" content="Experience precision diagnostics at Star Scans & Labs in Chitlapakkam, Chennai. Advanced CT, X‑ray, ultrasound & lab tests with Advanced diagnostic precision." />
+    <meta property="og:url"         content="https://www.starscansandlabs.com/" />
+    <meta property="og:image"       content="https://www.starscansandlabs.com/assets/images/og-image.jpg" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card"        content="summary_large_image" />
+    <meta name="twitter:site"        content="@StarScansChennai" />
+    <meta name="twitter:title"       content="Star Scans & Labs – Scan Centre Near Chromepet, Chennai" />
+    <meta name="twitter:description" content="Book your CT scan, X‑ray or lab tests at Star Scans & Labs in Chitlapakkam. Fast reports, modern equipment & 24/7 emergency diagnostics." />
+    <meta name="twitter:image"       content="https://www.starscansandlabs.com/assets/images/twitter-card.jpg" />
+
+    <!-- Structured Data: LocalBusiness -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "MedicalBusiness",
+      "name": "Star Scans & Labs",
+      "image": "https://www.starscansandlabs.com/assets/images/facility-front.jpg",
+      "@id": "https://www.starscansandlabs.com/",
+      "url": "https://www.starscansandlabs.com/",
+      "telephone": "+91-9677920916",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "34, Anna Street, SBI Colony, Chitlapakkam",
+        "addressLocality": "Chennai",
+        "postalCode": "600064",
+        "addressRegion": "Tamil Nadu",
+        "addressCountry": "IN"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 13.0008,
+        "longitude": 80.1305
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"
+          ],
+          "opens": "06:30",
+          "closes": "21:30"
+        }
+      ],
+      "priceRange": "₹₹",
+      "medicalSpecialty": [
+        "CT scan","X-Ray","Ultrasound","Pathology"
+      ],
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.7",
+        "reviewCount": "250"
+      }
+    }
+    </script>
+
+    <title>Star Scans and Labs - Scan Centre Near Chromepet</title>
+    <link rel="stylesheet" href="./assets/css/output.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/js/all.min.js"></script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .gradient-blue {
+            background: linear-gradient(135deg, #2196F3 0%, #21CBF3 100%);
+        }
+        .gradient-green {
+            background: linear-gradient(135deg, #4CAF50 0%, #8BC34A 100%);
+        }
+        .gradient-purple {
+            background: linear-gradient(135deg, #9C27B0 0%, #673AB7 100%);
+        }
+        
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            transition: opacity 0.5s ease-in-out;
+        }
+        
+        .slide.active {
+            opacity: 1;
+            z-index: 1;
+        }
+        
+        .slide.inactive {
+            opacity: 0;
+            z-index: 0;
+        }
+        
+        .slide-fade {
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .pulse-glow {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .slider-dot.active {
+            opacity: 1;
+            transform: scale(1.2);
+        }
+        
+        /* Mobile optimizations */
+        @media (max-width: 768px) {
+            .slide {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 1rem;
+            }
+        }
+        .gradient-bg { background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%); }
+        .gradient-blue { background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); }
+        .gradient-green { background: linear-gradient(135deg, #10b981 0%, #059669 100%); }
+        .gradient-purple { background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%); }
+        .hover-scale { transition: all 0.3s ease; }
+        .hover-scale:hover { transform: scale(1.05); box-shadow: 0 20px 40px rgba(0,0,0,0.15); }
+        .floating { animation: floating 3s ease-in-out infinite; }
+        @keyframes floating { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
+        .slide-fade { animation: slideInFade 0.8s ease-out; }
+        @keyframes slideInFade { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        .pulse-glow { animation: pulseGlow 2s ease-in-out infinite alternate; }
+        @keyframes pulseGlow { from { box-shadow: 0 0 20px rgba(59, 130, 246, 0.5); } to { box-shadow: 0 0 40px rgba(59, 130, 246, 0.8); } }
+        .service-card { background: linear-gradient(145deg, #ffffff, #f8fafc); border: 1px solid rgba(255,255,255,0.2); backdrop-filter: blur(10px); }
+        .slide { transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out; }
+        .slide.active { opacity: 1; display: flex !important; }
+        .slide.inactive { opacity: 0; display: none !important; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg fixed w-full top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4">
+        <div class="flex justify-between items-center py-4">
+            <div class="flex items-center space-x-3 mr-30">
+                <a href="https://starscansandlabs.com"><img src="./assets/images/logo2.jpg" width="280" height="100" alt="Star Scans and Labs"></a>
+            </div>
+
+            <!-- Desktop Menu -->
+            <div class="hidden lg:flex items-center space-x-8">
+                <!-- <a href="https://starscansandlabs.com" class="text-gray-700 hover:text-red-600 transition">Home</a> -->
+                <br>
+                <br>
+                <!-- Scans Dropdown -->
+                <div class="relative group">
+                    <button class="text-gray-700 hover:text-red-600 transition flex items-center">
+                        Scans
+                        <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                    </button>
+                    <div class="absolute top-full left-0 bg-white shadow-xl rounded-lg py-2 w-64 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300">
+                        <a href="scans.php" class="block px-4 py-2 hover:bg-red-50 hover:text-red-600">X-Ray Imaging</a>
+                        <a href="scans.php" class="block px-4 py-2 hover:bg-red-50 hover:text-red-600">CT Scan</a>
+                        <a href="scans.php" class="block px-4 py-2 hover:bg-red-50 hover:text-red-600">Ultrasound</a>
+                        <a href="scans.php" class="block px-4 py-2 hover:bg-red-50 hover:text-red-600">ECG Echo</a>
+                        <a href="scans.php" class="block px-4 py-2 hover:bg-red-50 hover:text-red-600">Digital Imaging</a>
+                    </div>
+                </div>
+
+                <!-- Tests Dropdown -->
+                <div class="relative group">
+                    <button class="text-gray-700 hover:text-red-600 transition flex items-center">
+                        Tests
+                        <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                    </button>
+                    <div class="absolute top-full left-0 bg-white shadow-xl rounded-lg py-2 w-64 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300">
+                        <a href="tests.php" class="block px-4 py-2 hover:bg-red-50 hover:text-red-600">Blood Tests</a>
+                        <a href="tests.php" class="block px-4 py-2 hover:bg-red-50 hover:text-red-600">Hormone Panel</a>
+                        <a href="tests.php" class="block px-4 py-2 hover:bg-red-50 hover:text-red-600">Diabetic Panel</a>
+                        <a href="tests.php" class="block px-4 py-2 hover:bg-red-50 hover:text-red-600">Liver Function</a>
+                        <a href="tests.php" class="block px-4 py-2 hover:bg-red-50 hover:text-red-600">Thyroid Profile</a>
+                    </div>
+                </div>
+
+                <!-- <a href="offers.php" class="text-gray-700 hover:text-red-600 transition">Offers</a> -->
+                <a href="gallery.php" class="text-gray-700 hover:text-red-600 transition">Gallery</a>
+                <a href="about.php" class="text-gray-700 hover:text-red-600 transition">About Us</a>
+                <a href="services.php" class="text-gray-700 hover:text-red-600 transition">Services</a>
+                <a href="privacy-policy.php" class="text-gray-700 hover:text-red-600 transition">Privacy Policy</a>
+                <a href="medical-disclaimer.php" class="text-gray-700 hover:text-red-600 transition">Medical Disclaimer</a>
+                <a href="book-appointment.php">
+                    <button class="bg-red-600 text-white px-6 py-2 rounded-full hover:bg-red-700 transition">
+                        Book Appointment
+                    </button>
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button - UNIQUE ID: starscans-mobile-menu-btn -->
+            <button id="starscans-mobile-menu-btn" class="lg:hidden text-gray-700">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu - UNIQUE ID: starscans-mobile-menu -->
+        <div id="starscans-mobile-menu" class="lg:hidden hidden bg-white border-t">
+            <div class="py-4 space-y-4">
+                <!-- <a href="index.php" class="block text-gray-700 hover:text-red-600">Home</a> -->
+                <a href="scans.php" class="block text-gray-700 hover:text-red-600">Scans</a>
+                <a href="tests.php" class="block text-gray-700 hover:text-red-600">Tests</a>
+                <!-- <a href="offers.php" class="block text-gray-700 hover:text-red-600">Offers</a> -->
+                <a href="gallery.php" class="block text-gray-700 hover:text-red-600">Gallery</a>
+                <a href="about.php" class="block text-gray-700 hover:text-red-600">About Us</a>
+                <a href="services.php" class="block text-gray-700 hover:text-red-600">Services</a>
+                <a href="privacy-policy.php" class="block text-gray-700 hover:text-red-600">Privacy Policy</a>
+                <a href="medical-disclaimer.php" class="block text-gray-700 hover:text-red-600">Medical Disclaimer</a>
+                <a href="book-appointment.php">
+                    <button class="bg-red-600 text-white px-6 py-2 rounded-full w-full">
+                        Book Appointment
+                    </button>
+                </a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<script>
+    // Mobile menu toggle - UNIQUE ID NAMES TO AVOID CONFLICTS
+    // Using 'starscans-' prefix to ensure no conflicts with other pages
+    document.getElementById('starscans-mobile-menu-btn').addEventListener('click', function () {
+        const menu = document.getElementById('starscans-mobile-menu');
+        menu.classList.toggle('hidden');
+    });
+
+    // Add scroll effect to navbar
+    window.addEventListener('scroll', function () {
+        const navbar = document.querySelector('nav');
+        if (window.scrollY > 100) {
+            navbar.classList.add('shadow-2xl');
+        } else {
+            navbar.classList.remove('shadow-2xl');
+        }
+    });
+</script>
+    <!-- Hero Section with Enhanced Slider -->
+    <section class="mt-22 relative overflow-hidden">
+       <div id="hero-slider" class="relative h-[520px] md:h-[620px]">
+            <!-- Slide 1 -->
+            <div class="slide active gradient-bg flex items-center justify-center min-h-full">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-8 items-center w-full py-8 md:py-12">
+                    <div class="text-white slide-fade">
+                        <h1 class="text-2xl sm:text-3xl md:text-4xl lg:text-6xl font-bold mb-4 leading-tight">Comprehensive Diagnostics at Chromepet</h1>
+                        
+                        <ul class="list-disc list-inside mb-4 space-y-2 text-sm sm:text-base">
+                            <li>Blood Tests: CBC, Lipid Profile, Thyroid Panel, Diabetes Screening</li>
+                            <li>Imaging: 128‑Slice CT Scan, Digital X‑Ray, Color Doppler Ultrasound</li>
+                        </ul>
+                        
+                        <!-- <div class="bg-white/10 backdrop-blur-sm rounded-lg p-3 sm:p-4 mb-4">
+                            <div class="flex flex-col sm:flex-row sm:items-center sm:space-x-4 space-y-2 sm:space-y-0 text-xs sm:text-sm">
+                                <span><i class="fas fa-check-circle mr-2"></i>Advanced diagnostic precision</span>
+                                <span><i class="fas fa-clock mr-2"></i>Fast Results</span>
+                                <span><i class="fas fa-map-marker-alt mr-2"></i>Chitlapakkam Location</span>
+                            </div>
+                        </div> -->
+
+                        <div class="bg-yellow-100/20 border border-yellow-300/40 backdrop-blur-sm rounded-lg p-3 sm:p-4 mb-4 text-xs sm:text-sm">
+                            <p class="text-white leading-relaxed"><i class="fas fa-info-circle mr-2"></i>All diagnostic services are performed strictly based on prescriptions from registered medical practitioners. No medical advice or treatment is provided through this website or WhatsApp.</p>
+                        </div>
+                        
+                        <div class="flex flex-col sm:flex-row gap-3 sm:gap-4">
+                            <a href="tel:+919677920916" class="bg-green-500 text-white px-6 sm:px-8 py-3 rounded-full hover:bg-green-600 transition flex items-center justify-center pulse-glow text-sm sm:text-base">
+                                <i class="fas fa-phone mr-2"></i> Call Now
+                            </a>
+                            <a href="https://wa.me/9677920916" target="_blank" class="bg-white text-red-600 px-6 sm:px-8 py-3 rounded-full hover:bg-gray-100 transition flex items-center justify-center text-sm sm:text-base">
+                                <i class="fab fa-whatsapp mr-2"></i> WhatsApp
+                            </a>
+                        </div>
+                        
+                        <div class="bg-white/10 backdrop-blur-sm rounded-lg p-3 text-xs sm:text-sm mt-4">
+                            <p class="text-white/90"><i class="fas fa-message mr-2"></i>WhatsApp is used only for appointment coordination and report notifications for opted-in patients.</p>
+                        </div>
+                    </div>
+                    <div class="hidden md:block text-center">
+                        <div class="floating">
+                            <i class="fas fa-microscope text-white text-6xl lg:text-9xl opacity-30"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 2 -->
+            <div class="slide inactive gradient-blue flex items-center justify-center min-h-full">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-8 items-center w-full py-8 md:py-12">
+                    <div class="hidden md:block">
+                        <div class="floating">
+                            <i class="fas fa-ambulance text-white text-6xl lg:text-8xl opacity-30"></i>
+                        </div>
+                    </div>
+                    <div class="text-white slide-fade">
+                        <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-4 leading-tight">24/7 Emergency Services</h2>
+                        <p class="text-base sm:text-lg md:text-xl mb-6">Round-the-clock diagnostic services for urgent healthcare needs</p>
+                        <div class="bg-white/15 rounded-lg p-4 mb-6">
+                            <p class="text-sm sm:text-base md:text-lg"><i class="fas fa-phone mr-2"></i> Emergency Hotline: <strong>96779 20916</strong></p>
+                        </div>
+                        <button class="bg-white text-blue-600 px-6 sm:px-8 py-3 rounded-full hover:bg-gray-100 transition font-semibold text-sm sm:text-base">
+                            <i class="fas fa-phone-alt mr-2"></i> Emergency Contact
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="slide inactive gradient-purple flex items-center justify-center min-h-full">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-8 items-center w-full py-8 md:py-12">
+                    <div class="text-white slide-fade">
+                        <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-4 leading-tight">Advanced Medical Technology</h2>
+                        <p class="text-base sm:text-lg md:text-xl mb-6">State-of-the-art imaging and laboratory equipment for diagnostic support</p>
+                        <div class="space-y-3 mb-6">
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-check-circle text-green-300"></i>
+                                <span class="text-sm sm:text-base">128 Slice CT Scanner</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-check-circle text-green-300"></i>
+                                <span class="text-sm sm:text-base">Digital X-Ray Systems</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-check-circle text-green-300"></i>
+                                <span class="text-sm sm:text-base">Color Doppler Ultrasound</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-check-circle text-green-300"></i>
+                                <span class="text-sm sm:text-base">Automated Lab Systems</span>
+                            </div>
+                        </div>
+                        <a href="scans.php">
+                            <button class="bg-white text-purple-600 px-6 sm:px-8 py-3 rounded-full hover:bg-gray-100 transition font-semibold text-sm sm:text-base">
+                                <i class="fas fa-microscope mr-2"></i> Learn More
+                            </button>
+                        </a>
+                    </div>
+                    <div class="hidden md:block text-center">
+                        <div class="floating">
+                            <i class="fas fa-microscope text-white text-6xl lg:text-8xl opacity-30"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slider Controls -->
+        <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-3 z-10">
+            <button class="slider-dot w-3 h-3 sm:w-4 sm:h-4 rounded-full bg-white shadow-lg transition-all duration-300 active" data-slide="0"></button>
+            <button class="slider-dot w-3 h-3 sm:w-4 sm:h-4 rounded-full bg-white opacity-50 shadow-lg transition-all duration-300" data-slide="1"></button>
+            <button class="slider-dot w-3 h-3 sm:w-4 sm:h-4 rounded-full bg-white opacity-50 shadow-lg transition-all duration-300" data-slide="2"></button>
+        </div>
+    </section>
+
+    <!-- Quick Stats -->
+    <section class="py-16 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="hover-scale group rounded-2xl bg-blue-50 p-4">
+                    <div class="bg-red-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-red-200 transition">
+                        <i class="fas fa-users text-2xl text-red-600"></i>
+                    </div>
+                    <div class="text-3xl font-bold text-red-600 mb-2">1500+</div>
+                    <div class="text-gray-600 font-medium">Happy Patients</div>
+                </div>
+                <div class="hover-scale group  rounded-2xl bg-blue-50 p-4">
+                    <div class="bg-blue-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-blue-200 transition">
+                        <i class="fas fa-vial text-2xl text-blue-600"></i>
+                    </div>
+                    <div class="text-3xl font-bold text-blue-600 mb-2">80+</div>
+                    <div class="text-gray-600 font-medium">Test Types</div>
+                </div>
+                <div class="hover-scale group  rounded-2xl bg-blue-50 p-4">
+                    <div class="bg-green-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-green-200 transition">
+                        <i class="fas fa-clock text-2xl text-green-600"></i>
+                    </div>
+                    <div class="text-3xl font-bold text-green-600 mb-2">24/7</div>
+                    <div class="text-gray-600 font-medium">Emergency Service</div>
+                </div>
+                <div class="hover-scale group  rounded-2xl bg-blue-50 p-4">
+                    <div class="bg-purple-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-purple-200 transition">
+                        <i class="fas fa-award text-2xl text-purple-600"></i>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+<!-- Slide Images -->
+<section class="py-16 bg-gradient-to-br from-gray-50 to-blue-50">
+  <div id="myUniqueSlider" class="relative overflow-hidden w-full max-w-screen-xl mx-auto">
+    
+    <!-- Aspect Ratio Wrapper -->
+    <div class="relative w-full" style="padding-top: 75%;"> <!-- 16:9 aspect ratio -->
+      <div id="customSlideTrack" class="absolute top-0 left-0 flex transition-transform duration-500 ease-in-out w-full h-full rounded">
+        
+        <div class="customSlide flex-shrink-0 w-full h-full bg-center bg-contain bg-no-repeat rounded" style="background-image:url('./assets/slides/Slide1.png')"></div>
+        <div class="customSlide flex-shrink-0 w-full h-full bg-center bg-contain bg-no-repeat rounded" style="background-image:url('./assets/slides/Slide2.png')"></div>
+        <div class="customSlide flex-shrink-0 w-full h-full bg-center bg-contain bg-no-repeat rounded" style="background-image:url('./assets/slides/Slide3.png')"></div>
+        <div class="customSlide flex-shrink-0 w-full h-full bg-center bg-contain bg-no-repeat rounded" style="background-image:url('./assets/slides/Slide4.png')"></div>
+        <div class="customSlide flex-shrink-0 w-full h-full bg-center bg-contain bg-no-repeat rounded" style="background-image:url('./assets/slides/Slide5.png')"></div>
+        
+      </div>
+    </div>
+<!-- Button Wrapper -->
+<div class="mt-2 flex justify-center gap-4 sm:mt-0">
+
+  <!-- Prev Button -->
+  <button id="customPrevBtn"
+    class="text-white ml-3 px-4 py-2 rounded-full absolute hidden sm:flex sm:top-1/2 sm:left-0 sm:-translate-y-1/2 sm:translate-x-[-50%] z-10">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="44" height="44">
+      <circle style="fill:#ff2e2e;" cx="256" cy="256" r="256"></circle>
+      <path style="fill:#ad0000;" d="M256,0v512c141.385,0,256-114.615,256-256S397.385,0,256,0z"></path>
+      <polygon style="fill:#F2F2F4;" points="405.943,228.571 256,228.571 256,122.714 122.757,255.989 256,389.296 256,283.429 405.943,283.429 "></polygon>
+      <rect x="256" y="228.571" style="fill:#DFDFE1;" width="149.943" height="54.857"></rect>
+    </svg>
+  </button>
+
+  <!-- Next Button -->
+  <button id="customNextBtn"
+    class="text-white mr-3 px-4 py-2 rounded-full absolute hidden sm:flex sm:top-1/2 sm:right-0 sm:-translate-y-1/2 sm:translate-x-[50%] z-10">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="44" height="44" transform="matrix(-1,0,0,1,0,0)">
+      <circle style="fill:#ff2e2e;" cx="256" cy="256" r="256"></circle>
+      <path style="fill:#ad0000;" d="M256,0v512c141.385,0,256-114.615,256-256S397.385,0,256,0z"></path>
+      <polygon style="fill:#F2F2F4;" points="405.943,228.571 256,228.571 256,122.714 122.757,255.989 256,389.296 256,283.429 405.943,283.429 "></polygon>
+      <rect x="256" y="228.571" style="fill:#DFDFE1;" width="149.943" height="54.857"></rect>
+    </svg>
+  </button>
+
+  <!-- Mobile Buttons -->
+  <div class="flex sm:hidden justify-center gap-4 w-full">
+    <button id="customPrevBtnMobile"
+      class="text-white px-4 py-2 rounded-full">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="24" height="24">
+        <circle style="fill:#ff2e2e;" cx="256" cy="256" r="256"></circle>
+        <path style="fill:#ad0000;" d="M256,0v512c141.385,0,256-114.615,256-256S397.385,0,256,0z"></path>
+        <polygon style="fill:#F2F2F4;" points="405.943,228.571 256,228.571 256,122.714 122.757,255.989 256,389.296 256,283.429 405.943,283.429 "></polygon>
+        <rect x="256" y="228.571" style="fill:#DFDFE1;" width="149.943" height="54.857"></rect>
+      </svg>
+    </button>
+
+    <button id="customNextBtnMobile"
+      class="text-white px-4 py-2 rounded-full">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="24" height="24" transform="matrix(-1,0,0,1,0,0)">
+        <circle style="fill:#ff2e2e;" cx="256" cy="256" r="256"></circle>
+        <path style="fill:#ad0000;" d="M256,0v512c141.385,0,256-114.615,256-256S397.385,0,256,0z"></path>
+        <polygon style="fill:#F2F2F4;" points="405.943,228.571 256,228.571 256,122.714 122.757,255.989 256,389.296 256,283.429 405.943,283.429 "></polygon>
+        <rect x="256" y="228.571" style="fill:#DFDFE1;" width="149.943" height="54.857"></rect>
+      </svg>
+    </button>
+  </div>
+
+</div>
+
+
+
+  </div>
+</section>
+
+    <!-- Services Cards -->
+    <section class="py-16 bg-gradient-to-br from-gray-50 to-blue-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Our Premium Services</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">Comprehensive diagnostic solutions with cutting-edge technology and expert care</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Advanced Imaging -->
+                <a href="scans.php">
+                    <div class="service-card rounded-2xl shadow-xl p-8 hover-scale">
+                        <div class="w-20 h-20 bg-gradient-to-r from-red-500 to-pink-500 rounded-2xl flex items-center justify-center mb-6 mx-auto">
+                            <i class="fas fa-x-ray text-3xl text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4 text-center">Advanced Imaging</h3>
+                        <p class="text-gray-600 mb-6 text-center">State-of-the-art imaging technology for precise diagnosis and detailed analysis</p>
+                        <div class="space-y-3">
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-check-circle text-green-500"></i>
+                                <span class="text-sm">Digital X-Ray & Mammography</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-check-circle text-green-500"></i>
+                                <span class="text-sm">128 Slice CT Scan</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-check-circle text-green-500"></i>
+                                <span class="text-sm">Color Doppler Ultrasound</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-check-circle text-green-500"></i>
+                                <span class="text-sm">ECG & Echocardiography</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+                
+                <!-- Laboratory Excellence -->
+                <div class="service-card rounded-2xl shadow-xl p-8 hover-scale">
+                    <div class="w-20 h-20 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-2xl flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-vial text-3xl text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-center">Laboratory Excellence</h3>
+                    <p class="text-gray-600 mb-6 text-center">Comprehensive diagnostic testing with automated systems and accurate results</p>
+                    <div class="space-y-3">
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-check-circle text-green-500"></i>
+                            <span class="text-sm">Complete Blood Analysis</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-check-circle text-green-500"></i>
+                            <span class="text-sm">Hormone & Diabetes Testing</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-check-circle text-green-500"></i>
+                            <span class="text-sm">Cardiac & Kidney Markers</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-check-circle text-green-500"></i>
+                            <span class="text-sm">Infection & Cancer Screening</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Comprehensive Health Services -->
+                <div class="service-card rounded-2xl shadow-xl p-8 hover-scale md:col-span-2 lg:col-span-1">
+                    <div class="w-20 h-20 bg-gradient-to-r from-green-500 to-emerald-500 rounded-2xl flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-heart text-3xl text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-center">Comprehensive Health Services</h3>
+                    <p class="text-gray-600 mb-6 text-center">Complete diagnostic services including routine checkups, preventive health screening, and specialized diagnostic assessments based on medical prescription</p>
+                    <div class="space-y-3">
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-check-circle text-green-500"></i>
+                            <span class="text-sm">Routine Health Checkups</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-check-circle text-green-500"></i>
+                            <span class="text-sm">Preventive Health Screening</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-check-circle text-green-500"></i>
+                            <span class="text-sm">Specialized Diagnostic Assessment</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-check-circle text-green-500"></i>
+                            <span class="text-sm">As Per Medical Prescription</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Info -->
+    <section class="py-16 gradient-bg text-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-black opacity-10"></div>
+        <div class="max-w-7xl mx-auto px-4 relative z-10">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-4xl font-bold mb-8">Visit Our Modern Facility</h2>
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-4 bg-white/10 backdrop-blur-sm rounded-lg p-4">
+                            <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center">
+                                <i class="fas fa-map-marker-alt text-xl"></i>
+                            </div>
+                            <div>
+                                <div class="font-bold text-lg mb-1">Address</div>
+                                <div class="text-white/90">34, Anna Street, SBI Colony, Chitlapakkam (near Chromepet),<br>Chennai-600064</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4 bg-white/10 backdrop-blur-sm rounded-lg p-4">
+                            <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center">
+                                <i class="fas fa-clock text-xl"></i>
+                            </div>
+                            <div>
+                                <div class="font-bold text-lg mb-1">Visiting Hours</div>
+                                <div class="text-white/90">6:30 AM to 9:30 PM - All 7 Days</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4 bg-white/10 backdrop-blur-sm rounded-lg p-4">
+                            <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center">
+                                <i class="fas fa-phone text-xl"></i>
+                            </div>
+                            <div>
+                                <div class="font-bold text-lg mb-1">Contact Numbers</div>
+                                <div class="text-white/90">
+                                    <a href="tel:+919677920916" class="hover:text-yellow-300 transition">96779 20916</a> / 
+                                    <a href="tel:+919344213791" class="hover:text-yellow-300 transition">93442 13791</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <div class="floating">
+                        <div class="w-48 h-48 bg-white/10 rounded-full flex items-center justify-center mx-auto backdrop-blur-sm">
+                            <i class="fas fa-hospital text-6xl opacity-60"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <!-- Footer -->
+<footer class="bg-gray-800 text-white py-12">
+    <div class="max-w-7xl mx-auto px-4">
+        <div class="grid md:grid-cols-6 gap-6">
+            <!-- Company Info -->
+            <div>
+                <div class="flex items-center space-x-2 mb-4">
+                    <div class="w-8 h-8 bg-red-600 rounded flex items-center justify-center">
+                        <i class="fas fa-star text-white"></i>
+                    </div>
+                    <span class="text-xl font-bold">STAR SCANS LABS</span>
+                </div>
+                <p class="text-gray-400">Affordable scans with least wait-times.</p>
+            </div>
+
+            <!-- Quick Links -->
+            <div>
+                <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+                <div class="space-y-1">
+                    <!-- <a href="#" class="text-gray-400 hover:text-white transition">Home</a> -->
+                    <a href="about.php" class="text-gray-400 hover:text-white transition">About Us</a>
+                    <a href="services.php" class="text-gray-400 hover:text-white transition">Services</a>
+                    <a href="book-appointment.php" class="text-gray-400 hover:text-white transition">Contact</a>
+                    <a href="privacy-policy.php" class="text-gray-400 hover:text-white transition">Privacy Policy</a>
+                    <a href="medical-disclaimer.php" class="text-gray-400 hover:text-white transition">Medical Disclaimer</a>
+                    <a href="terms-and-conditions.php" class="text-gray-400 hover:text-white transition">Terms & Conditions</a>
+                </div>
+            </div>
+
+            <!-- Location Map -->
+            <div class="w-full col-span-2 lg:col-span-2 mt-8 lg:mt-0 space-x-0 space-y-0">
+                <!-- Location map -->
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.5472676257077!2d80.1407918!3d12.9367938!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a525f0044b386dd%3A0xb95f39f2464a78f9!2sSTAR%20SCANS%20AND%20LABS!5e0!3m2!1sen!2sin!4v1741444186634!5m2!1sen!2sin"
+                    width="100%" height="300" style="border:0; " allowfullscreen="" loading="lazy"></iframe>
+            </div>
+
+            <!-- Services -->
+            <div>
+                <h3 class="text-lg font-semibold mb-4">Services</h3>
+                <div class="space-y-1">
+                    <div class="text-gray-400"><a href="scans.php" class="text-gray-400 hover:text-white transition">Digital X-Ray</a></div>
+                    <div class="text-gray-400"><a href="scans.php" class="text-gray-400 hover:text-white transition">CT Scan</a></div>
+                    <div class="text-gray-400"><a href="scans.php" class="text-gray-400 hover:text-white transition">Ultrasound</a></div>
+                    <div class="text-gray-400"><a href="tests.php" class="text-gray-400 hover:text-white transition">Laboratory Tests</a></div>
+                </div>
+            </div>
+
+            <!-- Follow Us -->
+            <div>
+                <h3 class="text-lg font-semibold mb-4">Follow Us</h3>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-facebook text-xl"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-instagram text-xl"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Consent Statement -->
+        <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+            <p class="mb-4 text-sm">By contacting us or sharing your phone number, you consent to receive appointment and service-related communication via phone or WhatsApp.</p>
+            <p>&copy; 2025 Star Scans and Labs. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+    <script>
+       // Slider functionality
+class HeroSlider {
+    constructor() {
+        this.currentSlide = 0;
+        this.slides = document.querySelectorAll('.slide');
+        this.dots = document.querySelectorAll('.slider-dot');
+        this.autoSlideInterval = null;
+        this.init();
+    }
+
+    init() {
+        this.showSlide(0);
+        this.startAutoSlide();
+        this.bindEvents();
+    }
+
+    showSlide(index) {
+        this.slides.forEach((slide, i) => {
+            slide.classList.toggle('active', i === index);
+            slide.classList.toggle('inactive', i !== index);
+        });
+
+        this.dots.forEach((dot, i) => {
+            dot.style.opacity = i === index ? '1' : '0.5';
+            dot.style.transform = i === index ? 'scale(1.2)' : 'scale(1)';
+            dot.classList.toggle('active', i === index);
+        });
+
+        this.currentSlide = index;
+    }
+
+    nextSlide() {
+        const nextIndex = (this.currentSlide + 1) % this.slides.length;
+        this.showSlide(nextIndex);
+    }
+
+    startAutoSlide() {
+        this.autoSlideInterval = setInterval(() => {
+            this.nextSlide();
+        }, 5000);
+    }
+
+    stopAutoSlide() {
+        clearInterval(this.autoSlideInterval);
+        this.autoSlideInterval = null;
+    }
+
+    bindEvents() {
+        this.dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                this.stopAutoSlide();
+                this.showSlide(index);
+                setTimeout(() => this.startAutoSlide(), 3000);
+            });
+        });
+    }
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    new HeroSlider();
+});
+
+// Navbar scroll effect
+window.addEventListener('scroll', function() {
+    const navbar = document.querySelector('nav');
+    if (navbar) {
+        navbar.classList.toggle('shadow-2xl', window.scrollY > 100);
+    }
+});
+
+// Smooth scrolling for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+            target.scrollIntoView({ behavior: 'smooth' });
+        }
+    });
+});
+
+// Desktop custom slider
+(function() {
+    const track = document.getElementById('customSlideTrack');
+    const slides = document.querySelectorAll('#myUniqueSlider .customSlide');
+    const prev = document.getElementById('customPrevBtn');
+    const next = document.getElementById('customNextBtn');
+    let index = 0;
+
+    function update() {
+        const offset = -index * 100;
+        track.style.transform = `translateX(${offset}%)`;
+    }
+
+    prev.addEventListener('click', () => {
+        index = (index > 0) ? index - 1 : slides.length - 1;
+        update();
+    });
+    next.addEventListener('click', () => {
+        index = (index < slides.length - 1) ? index + 1 : 0;
+        update();
+    });
+})();
+
+// Mobile custom slider
+(function() {
+    const track = document.getElementById('customSlideTrack');
+    const slides = document.querySelectorAll('#myUniqueSlider .customSlide');
+    const prev = document.getElementById('customPrevBtnMobile');
+    const next = document.getElementById('customNextBtnMobile');
+    let index = 0;
+
+    function update() {
+        const offset = -index * 100;
+        track.style.transform = `translateX(${offset}%)`;
+    }
+
+    prev.addEventListener('click', () => {
+        index = (index > 0) ? index - 1 : slides.length - 1;
+        update();
+    });
+    next.addEventListener('click', () => {
+        index = (index < slides.length - 1) ? index + 1 : 0;
+        update();
+    });
+})();
+    </script>
+</body>
+</html>
