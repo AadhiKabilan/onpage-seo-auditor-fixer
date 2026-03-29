@@ -926,7 +926,12 @@ def apply_fixes(job_id: str):
 
         # Save fixed HTML to disk (single-file fixed)
         ts = datetime.now().strftime("%Y%m%d_%H%M%S")
-        safe = str(url).replace("https://", "").replace("http://", "").replace("/", "_").replace(".", "_")[:40]
+        # Strip all URL schemes (including file:///) and sanitize for use as filename
+        import re as _re
+        safe_url = str(url)
+        for scheme in ("https://", "http://", "file:///", "file://"):
+            safe_url = safe_url.replace(scheme, "")
+        safe = _re.sub(r"[^a-zA-Z0-9]", "_", safe_url)[:40].strip("_") or "local"
         fixed_filename = f"fixed_{safe}_{ts}_{job_id[:8]}.html"
         fixed_path = FIXED_DIR / fixed_filename
         fixed_path.write_text(fixed_html, encoding="utf-8")
@@ -1070,6 +1075,41 @@ def preview_fixed_html(job_id: str):
     content = Path(path).read_text(encoding="utf-8", errors="ignore")
     from fastapi.responses import HTMLResponse
     return HTMLResponse(content=content)
+
+
+@app.get("/api/fix/{job_id}/snapshot-zip")
+def download_optimized_snapshot_zip(job_id: str):
+    """ZIP and stream the full optimized snapshot folder (HTML + all assets)."""
+    if job_id not in jobs:
+        raise HTTPException(404, "Job not found")
+
+    snap_dir = jobs[job_id].get("optimized_snap_dir")
+    if not snap_dir or not Path(snap_dir).is_dir():
+        raise HTTPException(404, "Optimized snapshot folder not available — run POST /api/fix/{job_id} first")
+
+    import zipfile
+    import io
+    snap_path = Path(snap_dir)
+    audit_result = jobs[job_id].get("result", {})
+    url = audit_result.get("url", "page")
+    import re as _re2
+    safe_name = _re2.sub(r"[^a-zA-Z0-9]", "_", str(url).replace("https://", "").replace("http://", "").replace("file:///", ""))[:30].strip("_") or "optimized"
+
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as zf:
+        for file_path in snap_path.rglob("*"):
+            if file_path.is_file():
+                zf.write(file_path, file_path.relative_to(snap_path))
+    buf.seek(0)
+
+    from fastapi.responses import StreamingResponse
+    return StreamingResponse(
+        buf,
+        media_type="application/zip",
+        headers={
+            "Content-Disposition": f'attachment; filename="{safe_name}_optimized_snapshot.zip"'
+        },
+    )
 
 
 # ── Serve static frontend in production ───────────────────────────────────────

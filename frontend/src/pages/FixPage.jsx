@@ -33,6 +33,9 @@ export default function FixPage({ result, jobId, optimization, onBack, onCompare
   const [error, setError]         = useState('')
   const [showPreview, setPreview] = useState(false)
 
+  const safeString = (val) => typeof val === 'object' ? JSON.stringify(val) : String(val || '');
+  const safeLength = (val) => typeof val === 'string' ? val.length : 0;
+
   const applyFixes = async () => {
     setStatus('applying')
     setError('')
@@ -53,6 +56,10 @@ export default function FixPage({ result, jobId, optimization, onBack, onCompare
 
   const downloadFixed = () => {
     window.open(`${API}/api/fix/${jobId}/download`, '_blank')
+  }
+
+  const downloadSnapshotZip = () => {
+    window.open(`${API}/api/fix/${jobId}/snapshot-zip`, '_blank')
   }
 
   const beforeScore = result?.total_score ?? 0
@@ -88,19 +95,19 @@ export default function FixPage({ result, jobId, optimization, onBack, onCompare
             <p className="text-xs font-bold text-ink-400 uppercase tracking-widest mb-3">Fixes that will be applied</p>
             <ul className="space-y-2">
               {[
-                ['Title tag', optimization?.optimizations?.title ? `→ "${optimization.optimizations.title.slice(0, 50)}"` : '(will be generated)'],
-                ['Meta description', optimization?.optimizations?.meta_description ? `${optimization.optimizations.meta_description.length} chars` : 'insert/update'],
-                ['H1 tag', optimization?.optimizations?.h1 || 'de-duplicate & optimize'],
+                ['Title tag', optimization?.optimizations?.title ? `→ "${safeString(optimization.optimizations.title).slice(0, 50)}"` : '(will be generated)'],
+                ['Meta description', optimization?.optimizations?.meta_description ? `${safeLength(optimization.optimizations.meta_description)} chars` : 'insert/update'],
+                ['H1 tag', safeString(optimization?.optimizations?.h1 || 'de-duplicate & optimize')],
                 ['Image alt text', 'fill all missing alt attributes'],
                 ['Viewport meta', 'insert if missing'],
                 ['Canonical tag', 'insert if missing'],
                 ['HTML lang', 'set to "en" if missing'],
-                ['JSON-LD schema', optimization?.optimizations?.schema_type ? `${optimization.optimizations.schema_type} type` : 'if suggested'],
+                ['JSON-LD schema', optimization?.optimizations?.schema_type ? `${safeString(optimization.optimizations.schema_type)} type` : 'if suggested'],
               ].map(([label, val], i) => (
                 <li key={i} className="flex items-start gap-2 text-xs">
                   <CheckCircle2 size={13} className="text-emerald-400 shrink-0 mt-0.5" />
                   <span className="text-ink-300 font-medium">{label}</span>
-                  <span className="text-ink-500 truncate">{val}</span>
+                  <span className="text-ink-500 truncate">{safeString(val)}</span>
                 </li>
               ))}
             </ul>
@@ -226,7 +233,13 @@ export default function FixPage({ result, jobId, optimization, onBack, onCompare
                   onClick={downloadFixed}
                   className="flex-1 flex items-center justify-center gap-2 py-3.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-semibold transition-all hover:shadow-lg hover:shadow-brand-500/25"
                 >
-                  <Download size={16} /> Download optimized_page.html
+                  <Download size={16} /> Download HTML
+                </button>
+                <button
+                  onClick={downloadSnapshotZip}
+                  className="flex-1 flex items-center justify-center gap-2 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold transition-all hover:shadow-lg hover:shadow-emerald-500/25"
+                >
+                  <Download size={16} /> Download Full Snapshot ZIP
                 </button>
                 {onCompare && (
                   <button

@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from 'react'
 import {
   ArrowLeft, Globe, FolderOpen, Zap, Loader2, CheckCircle2,
   AlertCircle, ChevronRight, ToggleLeft, ToggleRight, Search,
-  RefreshCw, ServerCrash, WifiOff, FileBarChart, RotateCcw
+  RefreshCw, ServerCrash, WifiOff, FileBarChart, RotateCcw, Bug
 } from 'lucide-react'
 import AuditProgress from '../components/AuditProgress'
 import SnapshotDropdown from '../components/SnapshotDropdown'
@@ -10,10 +10,10 @@ import SnapshotDropdown from '../components/SnapshotDropdown'
 const API = import.meta.env.VITE_API_URL || ''
 
 const WIZARD_STEPS = [
-  { id: 1, label: 'Input',    desc: 'Enter URL or folder' },
-  { id: 2, label: 'Options',  desc: 'Configure audit' },
-  { id: 3, label: 'Running',  desc: 'Agents working…'  },
-  { id: 4, label: 'Complete', desc: 'Results ready'    },
+  { id: 1, label: 'Input', desc: 'Enter URL or folder' },
+  { id: 2, label: 'Options', desc: 'Configure audit' },
+  { id: 3, label: 'Running', desc: 'Agents working…' },
+  { id: 4, label: 'Complete', desc: 'Results ready' },
 ]
 
 function classifyError(message) {
@@ -27,32 +27,33 @@ function classifyError(message) {
 }
 
 const ERROR_HELP = {
-  connection: { icon: WifiOff,     title: 'Cannot connect to backend',  tips: ['Make sure FastAPI is running: uvicorn main:app --reload --port 8000', 'Check that port 8000 is not blocked'] },
-  timeout:    { icon: Loader2,     title: 'Request timed out',          tips: ['The site blocked or is too slow after 3 retry attempts', 'Use "Folder Path" mode to audit a saved snapshot instead — no crawling needed', 'Copy the snapshot path from: backend/audited page snapshots/'] },
-  crawl:      { icon: ServerCrash, title: 'Crawler failed',             tips: ['Run: playwright install chromium', 'Switch to Folder Path and paste the snapshot folder path'] },
-  folder:     { icon: FolderOpen,  title: 'Snapshot folder not found',  tips: ['Check that the path points to a folder containing index.html', 'Use path: audited page snapshots\\<job-id>_page0', 'Or paste the absolute path like: C:\\...\\module-1\\backend\\audited page snapshots\\...'] },
-  backend:    { icon: ServerCrash, title: 'Backend error',              tips: ['Check the FastAPI terminal for the full traceback', 'pip install -r requirements.txt'] },
-  unknown:    { icon: AlertCircle, title: 'Something went wrong',       tips: ['Check the FastAPI terminal for details and try again.'] },
+  connection: { icon: WifiOff, title: 'Cannot connect to backend', tips: ['Make sure FastAPI is running: uvicorn main:app --reload --port 8000', 'Check that port 8000 is not blocked'] },
+  timeout: { icon: Loader2, title: 'Request timed out', tips: ['The site blocked or is too slow after 3 retry attempts', 'Use "Folder Path" mode to audit a saved snapshot instead — no crawling needed', 'Copy the snapshot path from: backend/audited page snapshots/'] },
+  crawl: { icon: ServerCrash, title: 'Crawler failed', tips: ['Run: playwright install chromium', 'Switch to Folder Path and paste the snapshot folder path'] },
+  folder: { icon: FolderOpen, title: 'Snapshot folder not found', tips: ['Check that the path points to a folder containing index.html', 'Use path: audited page snapshots\\<job-id>_page0', 'Or paste the absolute path like: C:\\...\\module-1\\backend\\audited page snapshots\\...'] },
+  backend: { icon: ServerCrash, title: 'Backend error', tips: ['Check the FastAPI terminal for the full traceback', 'pip install -r requirements.txt'] },
+  unknown: { icon: AlertCircle, title: 'Something went wrong', tips: ['Check the FastAPI terminal for details and try again.'] },
 }
 
 export default function AuditPage({ onResult, onBack }) {
-  const [step, setStep]           = useState(1)
-  const [inputType, setInput]     = useState('url')
-  const [urlValue, setUrl]        = useState('')
-  const [folderValue, setFolder]  = useState('')
-  const [degrade, setDegrade]     = useState(false)
-  const [degradeCount, setCount]  = useState(5)
-  const [genPdf, setGenPdf]       = useState(true)
+  const [step, setStep] = useState(1)
+  const [inputType, setInput] = useState('url')
+  const [urlValue, setUrl] = useState('')
+  const [folderValue, setFolder] = useState('')
+  const [degrade, setDegrade] = useState(false)
+  const [degradeCount, setCount] = useState(5)
+  const [genPdf, setGenPdf] = useState(true)
   const [genSnapshot, setSnapshot] = useState(true)
+  const [debugMode, setDebugMode] = useState(false)
 
-  const [jobId, setJobId]         = useState(null)
-  const [error, setError]         = useState('')
-  const [errorType, setErrType]   = useState('unknown')
+  const [jobId, setJobId] = useState(null)
+  const [error, setError] = useState('')
+  const [errorType, setErrType] = useState('unknown')
   const [isErrored, setIsErrored] = useState(false)
 
   // Audit completion state — stores result but does NOT auto-navigate
   const [auditResult, setAuditResult] = useState(null)
-  const [auditDone, setAuditDone]     = useState(false)
+  const [auditDone, setAuditDone] = useState(false)
 
   const pollRef = useRef(null)
 
@@ -80,18 +81,19 @@ export default function AuditPage({ onResult, onBack }) {
     setError(''); setErrType('unknown'); setIsErrored(false)
     setJobId(null); setAuditResult(null); setAuditDone(false)
     setStep(3)
-    
+
     // We determine the active folder whether from state or the override argument
     const activeFolder = overrideFolder || folderValue.trim()
 
     try {
       const body = {
-        url:            inputType === 'url' && !overrideFolder ? urlValue.trim()    : null,
-        folder:         (inputType === 'folder' || overrideFolder) ? activeFolder : null,
+        url: inputType === 'url' && !overrideFolder ? urlValue.trim() : null,
+        folder: (inputType === 'folder' || overrideFolder) ? activeFolder : null,
         degrade,
-        degrade_count:  degradeCount,
-        generate_pdf:   genPdf,
-        snapshot:       genSnapshot && inputType === 'url' && !overrideFolder,
+        degrade_count: degradeCount,
+        generate_pdf: genPdf,
+        snapshot: genSnapshot && inputType === 'url' && !overrideFolder,
+        debug_mode: debugMode,
       }
 
       const res = await fetch(`${API}/api/audit`, {
@@ -114,8 +116,8 @@ export default function AuditPage({ onResult, onBack }) {
     }
   }
 
-  const handleRetry          = () => startAudit()
-  const handleBackToOptions  = () => { clearInterval(pollRef.current); setError(''); setErrType('unknown'); setIsErrored(false); setJobId(null); setStep(2) }
+  const handleRetry = () => startAudit()
+  const handleBackToOptions = () => { clearInterval(pollRef.current); setError(''); setErrType('unknown'); setIsErrored(false); setJobId(null); setStep(2) }
 
   // Called when AuditProgress reports done — do NOT navigate; store result + show buttons
   const handleAuditDone = (result) => {
@@ -124,7 +126,18 @@ export default function AuditPage({ onResult, onBack }) {
   }
 
   const handleAuditError = (msg) => {
-    setError(msg); setErrType(classifyError(msg)); setIsErrored(true)
+    let errorMessage = 'An unknown error occurred';
+    if (typeof msg === 'string') {
+      errorMessage = msg;
+    } else if (msg && typeof msg === 'object') {
+      errorMessage = msg.message || msg.toString();
+      if (errorMessage === '[object Event]' || errorMessage === '[object Object]') {
+        errorMessage = 'Connection interrupted or backend error';
+      }
+    }
+    setError(errorMessage);
+    setErrType(classifyError(errorMessage));
+    setIsErrored(true);
   }
 
   // Retry the whole audit (from AuditProgress retry button or error panel)
@@ -146,7 +159,7 @@ export default function AuditPage({ onResult, onBack }) {
 
   // ── Error panel ─────────────────────────────────────────────────────────────
   const ErrorPanel = () => {
-    const cfg  = ERROR_HELP[errorType] || ERROR_HELP.unknown
+    const cfg = ERROR_HELP[errorType] || ERROR_HELP.unknown
     const Icon = cfg.icon
     return (
       <div className="animate-fade-in">
@@ -205,14 +218,14 @@ export default function AuditPage({ onResult, onBack }) {
               <div key={s.id} className="flex flex-col items-center relative z-10">
                 <div className={`w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold transition-all duration-300
                   ${isErrored && step === 3 && s.id === 3 ? 'bg-red-500 text-white ring-4 ring-red-500/20'
-                  : step > s.id  ? 'bg-emerald-500 text-white'
-                  : step === s.id ? 'bg-brand-500 text-white ring-4 ring-brand-500/20'
-                  : 'glass text-ink-500'}`}
+                    : step > s.id ? 'bg-emerald-500 text-white'
+                      : step === s.id ? 'bg-brand-500 text-white ring-4 ring-brand-500/20'
+                        : 'glass text-ink-500'}`}
                 >
                   {isErrored && s.id === 3 && step === 3
                     ? <AlertCircle size={16} />
                     : step > s.id ? <CheckCircle2 size={18} />
-                    : s.id}
+                      : s.id}
                 </div>
                 <div className="mt-2 text-center">
                   <div className={`text-xs font-medium ${step >= s.id ? 'text-white' : 'text-ink-600'}`}>{s.label}</div>
@@ -372,7 +385,7 @@ export default function AuditPage({ onResult, onBack }) {
               </div>
 
               {/* PDF toggle */}
-              <div className="glass rounded-xl p-5 mb-6">
+              <div className="glass rounded-xl p-5 mb-4">
                 <div className="flex items-start justify-between gap-4">
                   <div>
                     <span className="text-white font-medium text-sm">Generate PDF Report</span>
@@ -384,10 +397,28 @@ export default function AuditPage({ onResult, onBack }) {
                 </div>
               </div>
 
+              {/* Debug Mode toggle */}
+              <div className="glass rounded-xl p-5 mb-6">
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <div className="flex items-center gap-2 mb-1">
+                      <Bug size={15} className="text-brand-400" />
+                      <span className="text-white font-medium text-sm">Debug Mode</span>
+                    </div>
+                    <p className="text-ink-500 text-xs leading-relaxed">
+                      Reveals rich interim data panels inside each audit step — URL checks, DOM stats, SEO rule results, scoring breakdown and more.
+                    </p>
+                  </div>
+                  <button onClick={() => setDebugMode(d => !d)} className="mt-0.5 shrink-0">
+                    {debugMode ? <ToggleRight size={28} className="text-brand-400" /> : <ToggleLeft size={28} className="text-ink-600" />}
+                  </button>
+                </div>
+              </div>
+
               <div className="flex gap-3">
                 <button onClick={() => setStep(1)}
                   className="px-6 py-4 rounded-xl glass glass-hover text-ink-300 font-medium transition-all">Back</button>
-                <button onClick={startAudit}
+                <button onClick={() => startAudit()}
                   className="flex-1 flex items-center justify-center gap-2 py-4 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-semibold transition-all hover:shadow-lg hover:shadow-brand-500/25">
                   <Search size={18} /> Run Audit
                 </button>
@@ -414,6 +445,7 @@ export default function AuditPage({ onResult, onBack }) {
                       auditId={jobId}
                       demoDelayMs={2000}
                       showDegrade={degrade}
+                      debugMode={debugMode}
                       onDone={handleAuditDone}
                       onError={handleAuditError}
                       onRetryAudit={handleRetryFromProgress}
@@ -441,9 +473,9 @@ export default function AuditPage({ onResult, onBack }) {
                             <div className="text-3xl font-black text-white">{auditResult.total_score}<span className="text-ink-500 text-lg">/100</span></div>
                             <div className={`text-xs font-bold
                               ${auditResult.grade === 'A' || auditResult.grade === 'A+' ? 'text-emerald-400'
-                              : auditResult.grade?.startsWith('B') ? 'text-blue-400'
-                              : auditResult.grade?.startsWith('C') ? 'text-amber-400'
-                              : 'text-red-400'}`}
+                                : auditResult.grade?.startsWith('B') ? 'text-blue-400'
+                                  : auditResult.grade?.startsWith('C') ? 'text-amber-400'
+                                    : 'text-red-400'}`}
                             >
                               Grade: {auditResult.grade}
                             </div>

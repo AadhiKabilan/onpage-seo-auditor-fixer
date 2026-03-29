@@ -62,6 +62,9 @@ def query(
         "model": model,
         "prompt": prompt,
         "stream": False,
+        "options": {
+            "temperature": 0.3
+        }
     }
     if system:
         payload["system"] = system
@@ -137,7 +140,10 @@ def query_json(
         "model": model,
         "prompt": prompt,
         "stream": False,
-        "format": "json"  # Enforce JSON output from Ollama
+        "format": "json",  # Enforce JSON output from Ollama
+        "options": {
+            "temperature": 0.3
+        }
     }
     if system:
         payload["system"] = system

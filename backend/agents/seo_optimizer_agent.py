@@ -189,115 +189,128 @@ class SEOOptimizerAgent:
             if on_step:
                 on_step(name, status, data)
 
-        # ── Agent 1: Issue Interpreter ────────────────────────────────────────
-        _step("issue_interpreter", "running", {
-            "description": "Analyzing audit data to identify root causes of poor SEO performance",
-            "substep": "Reading issues and extracting patterns…"
-        })
-        prompt1 = _INTERPRETER_PROMPT.format(
-            url=url, score=score, grade=grade,
-            title=fields.get("title", "MISSING"),
-            meta_desc=fields.get("meta_description", "MISSING"),
-            h1_tags=", ".join(fields.get("h1_tags", [])) or "MISSING",
-            word_count=fields.get("word_count", 0),
-            missing_alt=fields.get("missing_alt_count", 0),
-            issue_count=len(issues),
-            issues_list=issues_list,
-        )
-        root_causes = llm_agent.query(
-            prompt1, model=self.model,
-            system=_INTERPRETER_SYSTEM,
-            verbose_hint=DEMO_VERBOSE,
-        )
+        import concurrent.futures
 
-        # Extract sample root causes for UI display
-        rc_lines = [l.strip() for l in root_causes.split("\n") if l.strip()]
-        rc_sample = rc_lines[:5]
+        def run_agent1_and_2():
+            # ── Agent 1: Issue Interpreter ────────────────────────────────────────
+            _step("issue_interpreter", "running", {
+                "description": "Analyzing audit data to identify root causes of poor SEO performance",
+                "substep": "Reading issues and extracting patterns…"
+            })
+            prompt1 = _INTERPRETER_PROMPT.format(
+                url=url, score=score, grade=grade,
+                title=fields.get("title", "MISSING"),
+                meta_desc=fields.get("meta_description", "MISSING"),
+                h1_tags=", ".join(fields.get("h1_tags", [])) or "MISSING",
+                word_count=fields.get("word_count", 0),
+                missing_alt=fields.get("missing_alt_count", 0),
+                issue_count=len(issues),
+                issues_list=issues_list,
+            )
+            root_causes = llm_agent.query(
+                prompt1, model=self.model,
+                system=_INTERPRETER_SYSTEM,
+                verbose_hint=DEMO_VERBOSE,
+            )
 
-        _step("issue_interpreter", "done", {
-            "output":      root_causes[:400],
-            "sample_items": rc_sample,
-            "item_count":  len(rc_lines),
-        })
+            rc_lines = [l.strip() for l in root_causes.split("\n") if l.strip()]
+            rc_sample = rc_lines[:5]
 
-        # ── Agent 2: Priority Planner ─────────────────────────────────────────
-        _step("priority_planner", "running", {
-            "description": "Ranking all issues by SEO impact and effort to fix",
-            "substep": "Computing impact scores and prioritization matrix…"
-        })
-        prompt2 = _PLANNER_PROMPT.format(
-            root_causes=root_causes[:800],
-            issues_list=issues_list,
-        )
-        priority_data = llm_agent.query_json(
-            prompt2, model=self.model,
-            system=_PLANNER_SYSTEM,
-            verbose_hint=False,   # JSON only — no CoT
-        )
-        # Normalise: might be a list at top level or wrapped in object
-        priority_list = (
-            priority_data if isinstance(priority_data, list)
-            else priority_data.get("plan", priority_data.get("issues", []))
-        )
-        if not isinstance(priority_list, list):
-            priority_list = []
+            _step("issue_interpreter", "done", {
+                "output":      root_causes[:400],
+                "sample_items": rc_sample,
+                "item_count":  len(rc_lines),
+            })
 
-        # Ensure required fields exist and normalise priority label
-        for item in priority_list:
-            if "priority" not in item or item["priority"] not in ("High", "Medium", "Low"):
-                impact = str(item.get("impact", "")).lower()
-                item["priority"] = (
-                    "High" if impact == "high"
-                    else "Medium" if impact == "medium"
-                    else "Low"
-                )
-            if "impact_score" not in item:
-                item["impact_score"] = (
-                    85 if item["priority"] == "High"
-                    else 55 if item["priority"] == "Medium"
-                    else 25
-                )
+            # ── Agent 2: Priority Planner ─────────────────────────────────────────
+            _step("priority_planner", "running", {
+                "description": "Ranking all issues by SEO impact and effort to fix",
+                "substep": "Computing impact scores and prioritization matrix…"
+            })
+            prompt2 = _PLANNER_PROMPT.format(
+                root_causes=root_causes[:800],
+                issues_list=issues_list,
+            )
+            priority_data = llm_agent.query_json(
+                prompt2, model=self.model,
+                system=_PLANNER_SYSTEM,
+                verbose_hint=False,   # JSON only — no CoT
+            )
 
-        _step("priority_planner", "done", {
-            "count": len(priority_list),
-            "sample_items": priority_list[:5],
-            "high_count":   sum(1 for i in priority_list if i.get("priority") == "High"),
-            "medium_count": sum(1 for i in priority_list if i.get("priority") == "Medium"),
-            "low_count":    sum(1 for i in priority_list if i.get("priority") == "Low"),
-        })
+            priority_list = (
+                priority_data if isinstance(priority_data, list)
+                else priority_data.get("plan", priority_data.get("issues", []))
+            )
+            if not isinstance(priority_list, list):
+                priority_list = []
 
-        # ── Agent 3: Optimization Generator ──────────────────────────────────
-        _step("optimization_generator", "running", {
-            "description": "Generating optimized title, meta description, H1, keywords, and schema",
-            "substep": "Writing SEO-optimized content suggestions…"
-        })
-        h2_preview = ", ".join(fields.get("h2_tags", [])[:3]) or "none"
-        snippet    = (fields.get("meta_description") or
-                      " ".join(str(fields.get("word_count", "")).split()[:50]))
-        prompt3 = _OPTIMIZER_PROMPT.format(
-            url=url,
-            title=fields.get("title", "MISSING"),
-            meta_desc=fields.get("meta_description", "MISSING"),
-            h1_tags=", ".join(fields.get("h1_tags", [])) or "MISSING",
-            h2_tags=h2_preview,
-            word_count=fields.get("word_count", 0),
-            snippet=snippet[:300],
-            issues_list=issues_list[:600],
-        )
-        optimizations = llm_agent.query_json(
-            prompt3, model=self.model,
-            system=_OPTIMIZER_SYSTEM,
-            verbose_hint=False,
-        )
+            # Ensure required fields exist and normalise priority label
+            for item in priority_list:
+                if "priority" not in item or item["priority"] not in ("High", "Medium", "Low"):
+                    impact = str(item.get("impact", "")).lower()
+                    item["priority"] = (
+                        "High" if impact == "high"
+                        else "Medium" if impact == "medium"
+                        else "Low"
+                    )
+                if "impact_score" not in item:
+                    item["impact_score"] = (
+                        85 if item["priority"] == "High"
+                        else 55 if item["priority"] == "Medium"
+                        else 25
+                    )
 
-        opt_keys = [k for k in optimizations if k not in ("error", "raw", "plan")]
-        _step("optimization_generator", "done", {
-            "keys":           opt_keys,
-            "sample_items":   [f"{k}: {str(v)[:80]}" for k, v in optimizations.items() if k not in ("error", "raw")][:5],
-            "title":          optimizations.get("title", ""),
-            "meta_description": optimizations.get("meta_description", ""),
-            "schema_type":    optimizations.get("schema_type", ""),
-        })
+            _step("priority_planner", "done", {
+                "count": len(priority_list),
+                "sample_items": priority_list[:5],
+                "high_count":   sum(1 for i in priority_list if i.get("priority") == "High"),
+                "medium_count": sum(1 for i in priority_list if i.get("priority") == "Medium"),
+                "low_count":    sum(1 for i in priority_list if i.get("priority") == "Low"),
+            })
+
+            return root_causes, priority_list
+
+        def run_agent3():
+            # ── Agent 3: Optimization Generator ──────────────────────────────────
+            _step("optimization_generator", "running", {
+                "description": "Generating optimized title, meta description, H1, keywords, and schema",
+                "substep": "Writing SEO-optimized content suggestions…"
+            })
+            h2_preview = ", ".join(fields.get("h2_tags", [])[:3]) or "none"
+            snippet    = (fields.get("meta_description") or
+                          " ".join(str(fields.get("word_count", "")).split()[:50]))
+            prompt3 = _OPTIMIZER_PROMPT.format(
+                url=url,
+                title=fields.get("title", "MISSING"),
+                meta_desc=fields.get("meta_description", "MISSING"),
+                h1_tags=", ".join(fields.get("h1_tags", [])) or "MISSING",
+                h2_tags=h2_preview,
+                word_count=fields.get("word_count", 0),
+                snippet=snippet[:300],
+                issues_list=issues_list[:600],
+            )
+            optimizations = llm_agent.query_json(
+                prompt3, model=self.model,
+                system=_OPTIMIZER_SYSTEM,
+                verbose_hint=False,
+            )
+
+            opt_keys = [k for k in optimizations if k not in ("error", "raw", "plan")]
+            _step("optimization_generator", "done", {
+                "keys":           opt_keys,
+                "sample_items":   [f"{k}: {str(v)[:80]}" for k, v in optimizations.items() if k not in ("error", "raw")][:5],
+                "title":          optimizations.get("title", ""),
+                "meta_description": optimizations.get("meta_description", ""),
+                "schema_type":    optimizations.get("schema_type", ""),
+            })
+            return optimizations
+
+        with concurrent.futures.ThreadPoolExecutor(max_workers=2) as executor:
+            future_opt = executor.submit(run_agent3)
+            future_int_plan = executor.submit(run_agent1_and_2)
+            
+            optimizations = future_opt.result()
+            root_causes, priority_list = future_int_plan.result()
 
         # ── Agent 4: Strategy Planner ─────────────────────────────────────────
         _step("strategy_planner", "running", {

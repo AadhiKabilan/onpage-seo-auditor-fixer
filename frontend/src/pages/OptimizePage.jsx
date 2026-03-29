@@ -7,6 +7,9 @@ import {
 
 const API = import.meta.env.VITE_API_URL || ''
 
+const safeString = (val) => typeof val === 'object' ? JSON.stringify(val) : String(val || '');
+const safeLength = (val) => typeof val === 'string' ? val.length : 0;
+
 const AGENT_STEPS = [
   { id: 'issue_interpreter', label: 'Issue Interpreter', desc: 'Reading audit data and identifying root causes of poor SEO performance', icon: '🔍', color: 'blue' },
   { id: 'priority_planner', label: 'Priority Planner', desc: 'Ranking issues by SEO impact and urgency — critical first', icon: '📊', color: 'amber' },
@@ -109,7 +112,7 @@ function PlanCard({ item, idx }) {
         </div>
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="text-sm font-semibold text-white">{item.title || item.issue}</span>
+            <span className="text-sm font-semibold text-white">{safeString(item.title || item.issue)}</span>
             {priorityLabel && (
               <span className={`text-xs px-1.5 py-0.5 rounded-md font-bold
                 ${priorityLabel === 'High' ? 'bg-red-500/20 text-red-300'
@@ -119,10 +122,10 @@ function PlanCard({ item, idx }) {
               </span>
             )}
             {item.impact && (
-              <span className={`text-xs px-1.5 py-0.5 rounded-md font-medium ${impactColor}`}>{item.impact} impact</span>
+              <span className={`text-xs px-1.5 py-0.5 rounded-md font-medium ${impactColor}`}>{safeString(item.impact)} impact</span>
             )}
             {item.effort && (
-              <span className="text-xs px-1.5 py-0.5 rounded-md bg-white/10 text-ink-400 font-medium">{item.effort} effort</span>
+              <span className="text-xs px-1.5 py-0.5 rounded-md bg-white/10 text-ink-400 font-medium">{safeString(item.effort)} effort</span>
             )}
           </div>
           {/* Impact score bar */}
@@ -145,20 +148,20 @@ function PlanCard({ item, idx }) {
           {item.reason && (
             <div>
               <p className="text-xs font-semibold text-ink-500 uppercase tracking-widest mb-1">Why it matters</p>
-              <p className="text-sm text-ink-400 leading-relaxed">{item.reason}</p>
+              <p className="text-sm text-ink-400 leading-relaxed">{safeString(item.reason)}</p>
             </div>
           )}
           {item.action && (
             <div>
               <p className="text-xs font-semibold text-ink-500 uppercase tracking-widest mb-1">Action</p>
-              <p className="text-sm text-ink-300">{item.action}</p>
+              <p className="text-sm text-ink-300">{safeString(item.action)}</p>
             </div>
           )}
           {item.suggestion && (
             <div>
               <p className="text-xs font-semibold text-ink-500 uppercase tracking-widest mb-1">Suggestion</p>
               <div className="rounded-lg bg-brand-500/8 border border-brand-500/20 px-3 py-2">
-                <p className="text-sm text-brand-200 font-medium">{item.suggestion}</p>
+                <p className="text-sm text-brand-200 font-medium">{safeString(item.suggestion)}</p>
               </div>
             </div>
           )}
@@ -361,11 +364,11 @@ export default function OptimizePage({ result, jobId, onBack, onApplyFixes }) {
                     <Lightbulb size={16} className="text-purple-400" />
                     <span className="text-sm font-bold text-white">Executive Summary</span>
                   </div>
-                  <p className="text-ink-300 text-sm leading-relaxed">{optimization.executive_summary}</p>
+                  <p className="text-ink-300 text-sm leading-relaxed">{safeString(optimization.executive_summary)}</p>
                   {optimization.estimated_improvement && (
                     <div className="mt-3 py-2 px-3 rounded-lg bg-emerald-500/10 border border-emerald-500/20">
                       <p className="text-xs text-emerald-300">
-                        📈 Estimated improvement: <strong>{optimization.estimated_improvement}</strong>
+                        📈 Estimated improvement: <strong>{safeString(optimization.estimated_improvement)}</strong>
                       </p>
                     </div>
                   )}
@@ -382,17 +385,17 @@ export default function OptimizePage({ result, jobId, onBack, onApplyFixes }) {
                   <div className="space-y-3">
                     {opts.title && (
                       <div>
-                        <p className="text-xs text-ink-500 font-semibold uppercase tracking-widest mb-1">Optimized Title ({opts.title.length} chars)</p>
+                        <p className="text-xs text-ink-500 font-semibold uppercase tracking-widest mb-1">Optimized Title ({safeLength(opts.title)} chars)</p>
                         <div className="rounded-lg bg-emerald-500/8 border border-emerald-500/20 px-3 py-2">
-                          <p className="text-sm text-emerald-200">{opts.title}</p>
+                          <p className="text-sm text-emerald-200">{safeString(opts.title)}</p>
                         </div>
                       </div>
                     )}
                     {opts.meta_description && (
                       <div>
-                        <p className="text-xs text-ink-500 font-semibold uppercase tracking-widest mb-1">Meta Description ({opts.meta_description.length} chars)</p>
+                        <p className="text-xs text-ink-500 font-semibold uppercase tracking-widest mb-1">Meta Description ({safeLength(opts.meta_description)} chars)</p>
                         <div className="rounded-lg bg-blue-500/8 border border-blue-500/20 px-3 py-2">
-                          <p className="text-sm text-blue-200">{opts.meta_description}</p>
+                          <p className="text-sm text-blue-200">{safeString(opts.meta_description)}</p>
                         </div>
                       </div>
                     )}
@@ -400,7 +403,7 @@ export default function OptimizePage({ result, jobId, onBack, onApplyFixes }) {
                       <div>
                         <p className="text-xs text-ink-500 font-semibold uppercase tracking-widest mb-1">Suggested H1</p>
                         <div className="rounded-lg bg-amber-500/8 border border-amber-500/20 px-3 py-2">
-                          <p className="text-sm text-amber-200 font-medium">{opts.h1}</p>
+                          <p className="text-sm text-amber-200 font-medium">{safeString(opts.h1)}</p>
                         </div>
                       </div>
                     )}
@@ -418,7 +421,7 @@ export default function OptimizePage({ result, jobId, onBack, onApplyFixes }) {
                       <div>
                         <p className="text-xs text-ink-500 font-semibold uppercase tracking-widest mb-1">Schema Markup</p>
                         <span className="text-xs px-2.5 py-1 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/20">
-                          <FileCode2 size={11} className="inline mr-1" />{opts.schema_type}
+                          <FileCode2 size={11} className="inline mr-1" />{safeString(opts.schema_type)}
                         </span>
                       </div>
                     )}
