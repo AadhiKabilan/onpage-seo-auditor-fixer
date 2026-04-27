@@ -788,6 +788,32 @@ def preview_snapshot(audit_id: str):
     return HTMLResponse(content=content)
 
 
+@app.get("/api/snapshots/{audit_id}/preview/{path:path}")
+def preview_snapshot_assets(audit_id: str, path: str):
+    """Serve any asset files relative to the snapshot directory."""
+    db_rec = get_audit(audit_id)
+    snap_dir = None
+    if db_rec and db_rec.get("snapshot_path"):
+        snap_dir = Path(db_rec["snapshot_path"])
+
+    if snap_dir is None and audit_id in jobs:
+        job = jobs[audit_id]
+        snap_zip = job.get("snapshot_zip") or job.get("snapshot_zip_p0")
+        if snap_zip:
+            snap_dir = Path(snap_zip).parent
+
+    if not snap_dir or not snap_dir.exists():
+        raise HTTPException(404, "Snapshot not found")
+
+    file_path = (snap_dir / path).resolve()
+    if not file_path.is_relative_to(snap_dir.resolve()):
+        raise HTTPException(403, "Access denied")
+    if not file_path.exists():
+        raise HTTPException(404, "File not found")
+
+    from fastapi.responses import FileResponse
+    return FileResponse(str(file_path))
+
 @app.post("/api/audit/{job_id}/retry")
 def retry_audit(job_id: str, background_tasks: BackgroundTasks):
     """Re-run the same audit config as a new job (or restart a failed one)."""
@@ -831,7 +857,9 @@ def get_standards():
 # ── MODULE 2: LLM Optimization  ───────────────────────────────────────────────
 
 class OptimizeRequest(BaseModel):
-    model: Optional[str] = "llama3.2:3b"
+    model:        Optional[str] = "llama3.2:3b"
+    llm_mode:     str           = "offline"                      # "offline" | "online"
+    online_model: str           = "google/gemma-4-31B-it:fastest"          # used when llm_mode=="online"
 
 
 @app.post("/api/optimize/{job_id}")
@@ -853,7 +881,14 @@ def run_optimization(job_id: str, req: OptimizeRequest = OptimizeRequest()):
 
     try:
         from agents.seo_optimizer_agent import SEOOptimizerAgent
-        agent = SEOOptimizerAgent(model=req.model or "llama3.2:3b")
+        # Select LLM provider
+        if req.llm_mode == "online":
+            from agents import huggingface_agent as _llm_provider
+            _model = req.online_model or "google/gemma-4-31B-it:fastest"
+        else:
+            from agents import llm_agent as _llm_provider
+            _model = req.model or "llama3.2:3b"
+        agent = SEOOptimizerAgent(model=_model, llm_provider=_llm_provider, llm_mode=req.llm_mode)
         plan = agent.run(audit_result)
         jobs[job_id]["optimization"] = plan
         return {"job_id": job_id, "optimization": plan, "cached": False}
@@ -1006,8 +1041,8 @@ def get_fix_compare(job_id: str):
     audit_result = jobs[job_id].get("result", {})
     before_score  = audit_result.get("total_score", 0)
     before_grade  = audit_result.get("grade", "F")
-    after_score   = fix.get("new_score", before_score)
-    after_grade   = fix.get("new_grade", before_grade)
+    after_score   = fix.get("after_score", before_score)
+    after_grade   = fix.get("grade", before_grade)
     delta         = after_score - before_score
 
     return {
@@ -1027,7 +1062,7 @@ def get_fix_compare(job_id: str):
         "after": {
             "score":  after_score,
             "grade":  after_grade,
-            "issues": fix.get("new_issue_counts", {}),
+            "issues": fix.get("after_counts", {}),
         },
         "delta":          delta,
         "improvement":    delta > 0,
@@ -1110,6 +1145,162 @@ def download_optimized_snapshot_zip(job_id: str):
             "Content-Disposition": f'attachment; filename="{safe_name}_optimized_snapshot.zip"'
         },
     )
+
+
+# ── MODULE 4: AI Home Page Generator (SEO-Based) ──────────────────────────────
+
+HOMEPAGES_DIR = Path("data/generated_homepages")
+HOMEPAGES_DIR.mkdir(parents=True, exist_ok=True)
+
+# Separate store so existing jobs dict is never touched
+gen_jobs: dict = {}
+
+
+class HomePageRequest(BaseModel):
+    business_name:      str
+    business_type:      str
+    services:           list              = []
+    target_audience:    str               = ""
+    primary_keyword:    str               = ""
+    secondary_keywords: list              = []
+    location:           Optional[str]     = ""
+    tone:               str               = "professional"
+    model:              Optional[str]     = "llama3.2:3b"
+    llm_mode:           str               = "offline"                      # "offline" | "online"
+    online_model:       str               = "google/gemma-4-31B-it:fastest"   # used when llm_mode=="online"
+
+
+def _run_homepage_pipeline(gen_id: str, req: HomePageRequest):
+    """Background task: run 4-agent pipeline and save HTML."""
+    from datetime import datetime as _dt
+
+    def _emit(name: str, status: str, data: dict = {}):
+        gen_jobs[gen_id]["steps"][name] = {"status": status, **data}
+        gen_jobs[gen_id]["current_step"] = name
+
+    try:
+        gen_jobs[gen_id]["status"] = "running"
+
+        from agents.homepage_generator_agent import HomePageGeneratorAgent
+        # Select LLM provider
+        if req.llm_mode == "online":
+            from agents import huggingface_agent as _llm_prov
+            _model = req.online_model or "google/gemma-4-31B-it:fastest"
+        else:
+            from agents import llm_agent as _llm_prov
+            _model = req.model or "llama3.2:3b"
+
+        agent = HomePageGeneratorAgent(model=_model, llm_provider=_llm_prov, llm_mode=req.llm_mode)
+        result = agent.run(
+            business_name=req.business_name,
+            business_type=req.business_type,
+            services=req.services,
+            target_audience=req.target_audience,
+            primary_keyword=req.primary_keyword,
+            secondary_keywords=req.secondary_keywords,
+            location=req.location or "",
+            tone=req.tone,
+            year=str(_dt.now().year),
+            on_step=_emit,
+        )
+
+        # Save HTML to disk
+        ts = _dt.now().strftime("%Y%m%d_%H%M%S")
+        import re as _re
+        safe_name = _re.sub(r"[^a-zA-Z0-9]", "_", req.business_name)[:30].strip("_") or "homepage"
+        filename = f"homepage_{safe_name}_{ts}_{gen_id[:8]}.html"
+        file_path = HOMEPAGES_DIR / filename
+        file_path.write_text(result["html"], encoding="utf-8")
+
+        gen_jobs[gen_id]["status"]   = "done"
+        gen_jobs[gen_id]["result"]   = {
+            "gen_id":       gen_id,
+            "html_filename": filename,
+            "metadata":     result["metadata"],
+            "download_url": f"/api/generate-homepage/{gen_id}/download",
+            "generated_at": _dt.now().isoformat(),
+        }
+        gen_jobs[gen_id]["html_path"] = str(file_path)
+
+    except Exception as e:
+        gen_jobs[gen_id]["status"] = "error"
+        gen_jobs[gen_id]["error"]  = str(e)
+
+
+@app.post("/api/generate-homepage")
+def start_homepage_generation(req: HomePageRequest, background_tasks: BackgroundTasks):
+    """Start AI homepage generation. Returns gen_id for polling."""
+    if not req.business_name or not req.business_name.strip():
+        raise HTTPException(400, "business_name is required")
+
+    gen_id = str(uuid.uuid4())
+    gen_jobs[gen_id] = {
+        "status":       "queued",
+        "result":       None,
+        "error":        None,
+        "steps":        {},
+        "current_step": "",
+        "started_at":   datetime.now().isoformat(),
+        "html_path":    None,
+    }
+    background_tasks.add_task(_run_homepage_pipeline, gen_id, req)
+    return {"gen_id": gen_id, "status": "queued"}
+
+
+@app.get("/api/generate-homepage/{gen_id}")
+def get_homepage_status(gen_id: str):
+    """Poll generation status. Returns result when done."""
+    if gen_id not in gen_jobs:
+        raise HTTPException(404, "Generation job not found")
+    job = gen_jobs[gen_id]
+    base = {
+        "gen_id":       gen_id,
+        "status":       job["status"],
+        "current_step": job.get("current_step", ""),
+        "steps":        job.get("steps", {}),
+        "started_at":   job.get("started_at", ""),
+    }
+    if job["status"] == "error":
+        return {**base, "error": job["error"]}
+    if job["status"] == "done":
+        return {**base, "result": job["result"]}
+    return base
+
+
+@app.get("/api/generate-homepage/{gen_id}/download")
+def download_generated_homepage(gen_id: str):
+    """Download the generated HTML file."""
+    if gen_id not in gen_jobs:
+        raise HTTPException(404, "Generation job not found")
+    job = gen_jobs[gen_id]
+    if job["status"] != "done":
+        raise HTTPException(400, "Generation not complete yet")
+    html_path = job.get("html_path")
+    if not html_path or not Path(html_path).exists():
+        raise HTTPException(404, "Generated HTML file not found on disk")
+    filename = job["result"].get("html_filename", "generated_homepage.html")
+    return FileResponse(
+        html_path,
+        media_type="text/html",
+        filename=filename,
+        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+    )
+
+
+@app.get("/api/generate-homepage/{gen_id}/preview")
+def preview_generated_homepage(gen_id: str):
+    """Serve the generated HTML file inline for iframe preview."""
+    if gen_id not in gen_jobs:
+        raise HTTPException(404, "Generation job not found")
+    job = gen_jobs[gen_id]
+    if job["status"] != "done":
+        raise HTTPException(400, "Generation not complete yet")
+    html_path = job.get("html_path")
+    if not html_path or not Path(html_path).exists():
+        raise HTTPException(404, "Generated HTML file not found on disk")
+    content = Path(html_path).read_text(encoding="utf-8", errors="ignore")
+    from fastapi.responses import HTMLResponse
+    return HTMLResponse(content=content)
 
 
 # ── Serve static frontend in production ───────────────────────────────────────

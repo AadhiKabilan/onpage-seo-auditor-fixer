@@ -20,7 +20,7 @@ from typing import Optional
 OLLAMA_URL    = "http://localhost:11434/api/generate"
 DEFAULT_MODEL = "llama3.2:3b"   # swap to mistral:7b or any installed model
 
-MAX_PROMPT_CHARS = 4000   # hard cap to avoid OOM on small models
+MAX_PROMPT_CHARS = 8000   # increased for multipart prompts (homepage generator etc.)
 MAX_RETRIES      = 3
 RETRY_DELAY_S    = 2.0
 
@@ -80,7 +80,7 @@ def query(
             method="POST",
         )
         try:
-            with urllib.request.urlopen(req, timeout=120) as resp:
+            with urllib.request.urlopen(req, timeout=300) as resp:
                 result = json.loads(resp.read().decode("utf-8"))
                 return result.get("response", "").strip()
         except urllib.error.URLError as e:
@@ -159,7 +159,7 @@ def query_json(
             method="POST",
         )
         try:
-            with urllib.request.urlopen(req, timeout=120) as resp:
+            with urllib.request.urlopen(req, timeout=300) as resp:
                 result = json.loads(resp.read().decode("utf-8"))
                 return _parse_json(result.get("response", "").strip())
         except urllib.error.URLError as e:

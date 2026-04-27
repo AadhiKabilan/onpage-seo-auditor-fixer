@@ -162,8 +162,10 @@ class SEOOptimizerAgent:
     on_step(step_name: str, status: 'running'|'done', data: dict) — optional callback
     """
 
-    def __init__(self, model: str = llm_agent.DEFAULT_MODEL):
+    def __init__(self, model: str = llm_agent.DEFAULT_MODEL, llm_provider=None, llm_mode: str = "offline"):
         self.model = model
+        self.llm = llm_provider or llm_agent
+        self.llm_mode = llm_mode
 
     def run(
         self,
@@ -207,7 +209,7 @@ class SEOOptimizerAgent:
                 issue_count=len(issues),
                 issues_list=issues_list,
             )
-            root_causes = llm_agent.query(
+            root_causes = self.llm.query(
                 prompt1, model=self.model,
                 system=_INTERPRETER_SYSTEM,
                 verbose_hint=DEMO_VERBOSE,
@@ -231,7 +233,7 @@ class SEOOptimizerAgent:
                 root_causes=root_causes[:800],
                 issues_list=issues_list,
             )
-            priority_data = llm_agent.query_json(
+            priority_data = self.llm.query_json(
                 prompt2, model=self.model,
                 system=_PLANNER_SYSTEM,
                 verbose_hint=False,   # JSON only — no CoT
@@ -289,7 +291,7 @@ class SEOOptimizerAgent:
                 snippet=snippet[:300],
                 issues_list=issues_list[:600],
             )
-            optimizations = llm_agent.query_json(
+            optimizations = self.llm.query_json(
                 prompt3, model=self.model,
                 system=_OPTIMIZER_SYSTEM,
                 verbose_hint=False,
@@ -322,7 +324,7 @@ class SEOOptimizerAgent:
             priority_plan=_json.dumps(priority_list[:5], ensure_ascii=False),
             optimizations=_json.dumps(optimizations, ensure_ascii=False),
         )
-        strategy   = llm_agent.query_json(
+        strategy   = self.llm.query_json(
             prompt4, model=self.model,
             system=_STRATEGY_SYSTEM,
             verbose_hint=DEMO_VERBOSE,

@@ -6,6 +6,8 @@ import StandardsPage  from './pages/StandardsPage.jsx'
 import OptimizePage   from './pages/OptimizePage.jsx'
 import FixPage        from './pages/FixPage.jsx'
 import CompareView    from './pages/CompareView.jsx'
+import HomeGeneratorPage from './pages/HomeGeneratorPage.jsx'
+import SnapshotPreviewPage from './pages/SnapshotPreviewPage.jsx'
 import ThemeToggle    from './components/ThemeToggle.jsx'
 
 const PAGES = {
@@ -16,6 +18,7 @@ const PAGES = {
   OPTIMIZE:  'optimize',
   FIX:       'fix',
   COMPARE:   'compare',
+  HOMEGEN:   'homegen',
 }
 
 function ErrorFallback({ error, onReset }) {
@@ -70,6 +73,7 @@ export default function App() {
 
   const goToStandards = useCallback(() => setPage(PAGES.STANDARDS), [])
   const goToCompare   = useCallback(() => setPage(PAGES.COMPARE), [])
+  const goToHomeGen   = useCallback(() => setPage(PAGES.HOMEGEN), [])
   
   const handleReaudit = useCallback((snapshotPath) => {
     // Navigate back to the audit progress view directly
@@ -80,6 +84,10 @@ export default function App() {
     // Let's pass it via an object that we set here.
     window.sessionStorage.setItem('reaudit_snapshot', snapshotPath)
   }, [])
+
+  if (window.location.pathname === '/snapshot-preview') {
+    return <SnapshotPreviewPage />
+  }
 
   if (appError) return <ErrorFallback error={appError} onReset={goHome} />
 
@@ -93,7 +101,7 @@ export default function App() {
       )}
 
       {page === PAGES.LANDING && (
-        <LandingPage onStart={goToAudit} onStandards={goToStandards} />
+        <LandingPage onStart={goToAudit} onStandards={goToStandards} onHomeGen={goToHomeGen} />
       )}
       {page === PAGES.AUDIT && (
         <AuditPage onResult={goToResults} onBack={goHome} onError={err => setAppError(err)} />
@@ -133,6 +141,9 @@ export default function App() {
           jobId={auditJobId}
           onBack={() => setPage(PAGES.FIX)}
         />
+      )}
+      {page === PAGES.HOMEGEN && (
+        <HomeGeneratorPage onBack={goHome} />
       )}
     </div>
   )

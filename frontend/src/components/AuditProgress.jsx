@@ -248,7 +248,14 @@ export default function AuditProgress({
         // Enforce minimum display time
         const startedAt = stepStartAt.current[item.stepId] || Date.now()
         const elapsed   = Date.now() - startedAt
-        const wait      = Math.max(0, demoDelayMs - elapsed)
+        
+        let targetDelay = demoDelayMs;
+        // Apply random scaling for analytical feel on specific steps
+        if (['technical_checks', 'scoring', 'generating_report'].includes(item.stepId)) {
+          targetDelay = demoDelayMs * (1.5 + Math.random() * 2.0); // 1.5x to 3.5x
+        }
+        
+        const wait      = Math.max(0, targetDelay - elapsed)
         if (wait > 0) await new Promise(r => setTimeout(r, wait))
 
         setStepStatuses(prev => ({ ...prev, [item.stepId]: STATUS.DONE }))

@@ -11,3 +11,4 @@ aiohttp
 aiofiles
 sse-starlette
 httpx
+openai

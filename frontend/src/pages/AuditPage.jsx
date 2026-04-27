@@ -489,6 +489,14 @@ export default function AuditPage({ onResult, onBack }) {
                         >
                           <FileBarChart size={18} /> View Audit Report
                         </button>
+                        {genSnapshot && (
+                          <button
+                            onClick={() => window.open(`/snapshot-preview?id=${jobId}`, '_blank')}
+                            className="flex-1 flex items-center justify-center gap-2 py-3.5 rounded-xl border border-brand-500/30 hover:bg-brand-500/10 text-brand-300 font-semibold transition-all"
+                          >
+                            <Globe size={18} /> Preview
+                          </button>
+                        )}
                       </div>
                     </div>
                   )}

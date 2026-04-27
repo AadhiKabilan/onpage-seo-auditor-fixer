@@ -1,0 +1,996 @@
+{
+  "url": "https://feastables.com/",
+  "title": "Feastables",
+  "title_length": 10,
+  "meta_description": "Together with MrBeast, we created delicious snacks with ingredients you can trust. Now, at the core of Feastables is a new mission: eradicate child labor in the chocolate industry. From chocolate bars to cups and beyond, every bite helps build a better future for the people behind it.",
+  "meta_description_length": 285,
+  "canonical_url": "https://feastables.com/",
+  "robots_meta": "",
+  "h1_tags": [],
+  "h2_tags": [
+    "YOUR BAG",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "TRY ONE OF OURTRY ONE OF OURTRY ONE OF OURFAVORITESFAVORITESFAVORITES",
+    "",
+    "SHOP OUR WORLD'S BEST CHOCOLATE",
+    "Mario Galaxy Cocoa Crunch",
+    "Yoshi Eggs",
+    "Mario Sour Boosts",
+    "Chocolate Variety Bulk Box",
+    "Caramel",
+    "Chocolate Milk",
+    "Raspberry Sour Gummies",
+    "Assorted Sour Gummies",
+    "Hazelnut Cups",
+    "Peanut Butter Cups",
+    "Cookies & Creme",
+    "",
+    "",
+    "",
+    ""
+  ],
+  "h3_tags": [
+    "",
+    "",
+    "",
+    "",
+    "YOUR BAG IS EMPTY"
+  ],
+  "duplicate_h1": false,
+  "heading_hierarchy_issues": false,
+  "word_count": 551,
+  "body_text_snippet": "FREE SHIPPING ON ORDERS $50+ SHOP chocolate cups Gummies Milk Bundles Merch Super Mario Mario Galaxy Cocoa Crunch Cookies & Creme Caramel Milk Chocolate Milk Crunch Peanut Butter Almond Dark Chocolate Dark Chocolate Sea Salt Yoshi Eggs Peanut Butter Cups Hazelnut Cups Mario Sour Boosts Assorted Raspberry Chocolate Milk Chocolate Variety Bulk Box Sampler Pack Milk Chocolate Pack Milk Crunch Pack Snack-Size Variety Bag Feastables Wavy Tee Feastables Retro Hoodie Feastables Retro Crew Youth Feastables Y2K Tee Feastables Two Tone Hat Mario Galaxy Cocoa Crunch Yoshi Eggs Mario Sour Boosts Our Story Ethical Sourcing SUPER MARIO GALAXY Open Feastables Chat UNITED STATES (US ) UNITED STATES UNITED KINGDOM IRELAND GERMANY AUSTRIA FRANCE SPAIN AUSTRALIA My Account Find A Store 0 YOUR BAG ( 0 ITEMS ) YOU START $0 Free Shipping $75 YOUR BAG IS EMPTY BROWSE ALL PRODUCTS SUBTOTAL $0.00 $0.00 VIEW BAG & CHECKOUT *TAXES & ALL THAT",
+  "images": [
+    {
+      "src": "//feastables.com/cdn/shop/files/Feastables_Rebrand_Non_Tilted.png?v=1715198993&width=180",
+      "alt": "Feastables Wordmark",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Chocolate_MarioGalaxyCocoaCrunch_60g.png?v=1776111170&width=157",
+      "alt": "Mario Galaxy Cocoa Crunch",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Chocolate_CookiesCreme_60g_Carton.png?v=1745519325&width=157",
+      "alt": "Cookies & Creme King Size (60g) - USCL1008",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Chocolate_Caramel_60g_Carton.png?v=1758826810&width=157",
+      "alt": "Caramel Chocolate King Size (60g) 10ct - USCL1012",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Chocolate_Milk_60g_Carton.png?v=1728500121&width=157",
+      "alt": "Milk Chocolate King Size (60g) - USCL1003",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Chocolate_Milk_Crunch_60g_Carton.png?v=1728500159&width=157",
+      "alt": "Milk Crunch King Size (60g) - USCL1006",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Chocolate_PB_60g_Carton.png?v=1728500199&width=157",
+      "alt": "Peanut Butter King Size (60g) - USCL1007",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Chocolate_Almond_60g_Carton.png?v=1728499681&width=157",
+      "alt": "Almond Chocolate King Size (60g) - USCL1001",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Chocolate_Dark_60g_Carton.png?v=1728499954&width=157",
+      "alt": "Dark Chocolate King Size (60g) - USCL1000",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Chocolate_Dark_SeaSalt_60g_Carton.png?v=1728500071&width=157",
+      "alt": "Dark Chocolate Sea Salt King Size (60g) - USCL1004",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Cups_Eggs_Yoshi_2ct.png?v=1770752129&width=157",
+      "alt": "Yoshi Eggs",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Cups_PB_2ct_2026.png?v=1772842146&width=157",
+      "alt": "hidden",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Cups_HN_1ct.png?v=1750094979&width=157",
+      "alt": "Hazelnut Cups",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/SourBoosts_Mario_StandardBag.png?v=1770756653&width=157",
+      "alt": "Mario Sour Boosts",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/SourStrikes_Assorted_LargeBag_0.png?v=1770234966&width=157",
+      "alt": "Assorted Flavors Sour Strikes 7.5oz Bag - USGM1007-9X",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/SourStrikes_Raspberry_LargeBag_0.png?v=1770235224&width=157",
+      "alt": "Raspberry Sour Strikes 7.5oz Bag - USGM1005-9X",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/MilkCarton_Chocolate_1.png?v=1758312578&width=157",
+      "alt": "Chocolate Milk 8oz Carton (6ct) - USCM1103",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Chocolate_Variety_3lb_Box.png?v=1770407475&width=157",
+      "alt": "Chocolate Variety Bulk Box",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/SamplerPack_2x_4b677e6c-1a70-4407-8687-adbdc5431b15.png?v=1731697145&width=157",
+      "alt": "Sampler Pack",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/MilkChocolate_35g_5ct_2x_1dd90a89-8c1f-4a3d-bd7e-8627a0b521f7.png?v=1763579926&width=157",
+      "alt": "Milk Chocolate Pack",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Milk-Crunch-5-Pack-PDP-Main.png?v=1744742328&width=157",
+      "alt": "Milk Crunch Pack",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/VarietyBag_12g_28ct_2x_bf27b629-df44-4aa8-9c1b-d25688ec49e6.png?v=1759269759&width=157",
+      "alt": "Snack-Size Variety Bag",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Adult-Wavy-Tee-black-back-model.png?v=1764178033&width=157",
+      "alt": "MB0332-BLK-SM MB0332-BLK-MD MB0332-BLK-LG MB0332-BLK-XL MB0332-BLK-2XL",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Adult-Retro-Hoodie-black-back-Model.png?v=1764178033&width=157",
+      "alt": "Feastables Retro Hoodie - Black",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Adult-Retro-Crew-Vintage-Brown-back-Model.png?v=1764018410&width=157",
+      "alt": "Feastables Retro Crew - Vintage Brown",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Youth-Y2K-Tee-black-back-Model.png?v=1764178033&width=157",
+      "alt": "MB0331-BLK-YS MB0331-BLK-YM MB0331-BLK-YL MB0331-BLK-YXL",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Two-Tone-Hat-Front-model.png?v=1764178033&width=157",
+      "alt": "Feastables Two Tone Hat - Cream / Khaki",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Chocolate_MarioGalaxyCocoaCrunch_60g.png?v=1776111170&width=157",
+      "alt": "Mario Galaxy Cocoa Crunch",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Cups_Eggs_Yoshi_2ct.png?v=1770752129&width=157",
+      "alt": "Yoshi Eggs",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/SourBoosts_Mario_StandardBag.png?v=1770756653&width=157",
+      "alt": "Mario Sour Boosts",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Flag-United-States-of-America.webp?v=1683068544&width=16",
+      "alt": "Flag: UNITED STATES",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Flag-United-States-of-America.webp?v=1683068544&width=32",
+      "alt": "Flag: UNITED STATES",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/download.png?v=1683068527&width=32",
+      "alt": "Flag: UNITED KINGDOM",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/640px-Flag_of_Ireland_svg.png?v=1741454450&width=32",
+      "alt": "Flag: IRELAND",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Flag-Germany_1.jpg?v=1741454538&width=32",
+      "alt": "Flag: GERMANY",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/640px-Flag_of_Austria_svg.png?v=1741454483&width=32",
+      "alt": "Flag: AUSTRIA",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/640px-Flag_of_France_svg.png?v=1741454550&width=32",
+      "alt": "Flag: FRANCE",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/640px-Flag_of_Spain_svg.png?v=1741454568&width=32",
+      "alt": "Flag: SPAIN",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Flag-Australia.webp?v=1689806978&width=32",
+      "alt": "Flag: AUSTRALIA",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Feastables_Rebrand_Non_Tilted.png?v=1715198993&width=180",
+      "alt": "Feastables Wordmark",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Chocolate_MarioGalaxyCocoaCrunch_60g.png?v=1776111170&width=157",
+      "alt": "Mario Galaxy Cocoa Crunch",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Chocolate_CookiesCreme_60g_Carton.png?v=1745519325&width=157",
+      "alt": "Cookies & Creme King Size (60g) - USCL1008",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Chocolate_Caramel_60g_Carton.png?v=1758826810&width=157",
+      "alt": "Caramel Chocolate King Size (60g) 10ct - USCL1012",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Chocolate_Milk_60g_Carton.png?v=1728500121&width=157",
+      "alt": "Milk Chocolate King Size (60g) - USCL1003",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Chocolate_Milk_Crunch_60g_Carton.png?v=1728500159&width=157",
+      "alt": "Milk Crunch King Size (60g) - USCL1006",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Chocolate_PB_60g_Carton.png?v=1728500199&width=157",
+      "alt": "Peanut Butter King Size (60g) - USCL1007",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Chocolate_Almond_60g_Carton.png?v=1728499681&width=157",
+      "alt": "Almond Chocolate King Size (60g) - USCL1001",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Chocolate_Dark_60g_Carton.png?v=1728499954&width=157",
+      "alt": "Dark Chocolate King Size (60g) - USCL1000",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Chocolate_Dark_SeaSalt_60g_Carton.png?v=1728500071&width=157",
+      "alt": "Dark Chocolate Sea Salt King Size (60g) - USCL1004",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Cups_Eggs_Yoshi_2ct.png?v=1770752129&width=157",
+      "alt": "Yoshi Eggs",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Cups_PB_2ct_2026.png?v=1772842146&width=157",
+      "alt": "hidden",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Cups_HN_1ct.png?v=1750094979&width=157",
+      "alt": "Hazelnut Cups",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/SourBoosts_Mario_StandardBag.png?v=1770756653&width=157",
+      "alt": "Mario Sour Boosts",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/SourStrikes_Assorted_LargeBag_0.png?v=1770234966&width=157",
+      "alt": "Assorted Flavors Sour Strikes 7.5oz Bag - USGM1007-9X",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/SourStrikes_Raspberry_LargeBag_0.png?v=1770235224&width=157",
+      "alt": "Raspberry Sour Strikes 7.5oz Bag - USGM1005-9X",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/MilkCarton_Chocolate_1.png?v=1758312578&width=157",
+      "alt": "Chocolate Milk 8oz Carton (6ct) - USCM1103",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Chocolate_Variety_3lb_Box.png?v=1770407475&width=157",
+      "alt": "Chocolate Variety Bulk Box",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/SamplerPack_2x_4b677e6c-1a70-4407-8687-adbdc5431b15.png?v=1731697145&width=157",
+      "alt": "Sampler Pack",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/MilkChocolate_35g_5ct_2x_1dd90a89-8c1f-4a3d-bd7e-8627a0b521f7.png?v=1763579926&width=157",
+      "alt": "Milk Chocolate Pack",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Milk-Crunch-5-Pack-PDP-Main.png?v=1744742328&width=157",
+      "alt": "Milk Crunch Pack",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/VarietyBag_12g_28ct_2x_bf27b629-df44-4aa8-9c1b-d25688ec49e6.png?v=1759269759&width=157",
+      "alt": "Snack-Size Variety Bag",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Adult-Wavy-Tee-black-back-model.png?v=1764178033&width=157",
+      "alt": "MB0332-BLK-SM MB0332-BLK-MD MB0332-BLK-LG MB0332-BLK-XL MB0332-BLK-2XL",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Adult-Retro-Hoodie-black-back-Model.png?v=1764178033&width=157",
+      "alt": "Feastables Retro Hoodie - Black",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Adult-Retro-Crew-Vintage-Brown-back-Model.png?v=1764018410&width=157",
+      "alt": "Feastables Retro Crew - Vintage Brown",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Youth-Y2K-Tee-black-back-Model.png?v=1764178033&width=157",
+      "alt": "MB0331-BLK-YS MB0331-BLK-YM MB0331-BLK-YL MB0331-BLK-YXL",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Two-Tone-Hat-Front-model.png?v=1764178033&width=157",
+      "alt": "Feastables Two Tone Hat - Cream / Khaki",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Chocolate_MarioGalaxyCocoaCrunch_60g.png?v=1776111170&width=157",
+      "alt": "Mario Galaxy Cocoa Crunch",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Cups_Eggs_Yoshi_2ct.png?v=1770752129&width=157",
+      "alt": "Yoshi Eggs",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/SourBoosts_Mario_StandardBag.png?v=1770756653&width=157",
+      "alt": "Mario Sour Boosts",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Flag-United-States-of-America.webp?v=1683068544&width=60",
+      "alt": "Flag: UNITED STATES",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Flag-United-States-of-America.webp?v=1683068544&width=32",
+      "alt": "Flag: UNITED STATES",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/download.png?v=1683068527&width=32",
+      "alt": "Flag: UNITED KINGDOM",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/640px-Flag_of_Ireland_svg.png?v=1741454450&width=32",
+      "alt": "Flag: IRELAND",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Flag-Germany_1.jpg?v=1741454538&width=32",
+      "alt": "Flag: GERMANY",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/640px-Flag_of_Austria_svg.png?v=1741454483&width=32",
+      "alt": "Flag: AUSTRIA",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/640px-Flag_of_France_svg.png?v=1741454550&width=32",
+      "alt": "Flag: FRANCE",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/640px-Flag_of_Spain_svg.png?v=1741454568&width=32",
+      "alt": "Flag: SPAIN",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Flag-Australia.webp?v=1689806978&width=32",
+      "alt": "Flag: AUSTRALIA",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Feastables_Rebrand_Non_Tilted.png?v=1715198993&width=180",
+      "alt": "Feastables Wordmark",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Chocolate_MarioGalaxyCocoaCrunch_60g.png?v=1776111170&width=157",
+      "alt": "Mario Galaxy Cocoa Crunch",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Chocolate_CookiesCreme_60g_Carton.png?v=1745519325&width=157",
+      "alt": "Cookies & Creme King Size (60g) - USCL1008",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Chocolate_Caramel_60g_Carton.png?v=1758826810&width=157",
+      "alt": "Caramel Chocolate King Size (60g) 10ct - USCL1012",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Chocolate_Milk_60g_Carton.png?v=1728500121&width=157",
+      "alt": "Milk Chocolate King Size (60g) - USCL1003",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Chocolate_Milk_Crunch_60g_Carton.png?v=1728500159&width=157",
+      "alt": "Milk Crunch King Size (60g) - USCL1006",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Chocolate_PB_60g_Carton.png?v=1728500199&width=157",
+      "alt": "Peanut Butter King Size (60g) - USCL1007",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Chocolate_Almond_60g_Carton.png?v=1728499681&width=157",
+      "alt": "Almond Chocolate King Size (60g) - USCL1001",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Chocolate_Dark_60g_Carton.png?v=1728499954&width=157",
+      "alt": "Dark Chocolate King Size (60g) - USCL1000",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Chocolate_Dark_SeaSalt_60g_Carton.png?v=1728500071&width=157",
+      "alt": "Dark Chocolate Sea Salt King Size (60g) - USCL1004",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Cups_Eggs_Yoshi_2ct.png?v=1770752129&width=157",
+      "alt": "Yoshi Eggs",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Cups_PB_2ct_2026.png?v=1772842146&width=157",
+      "alt": "hidden",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Cups_HN_1ct.png?v=1750094979&width=157",
+      "alt": "Hazelnut Cups",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/SourBoosts_Mario_StandardBag.png?v=1770756653&width=157",
+      "alt": "Mario Sour Boosts",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/SourStrikes_Assorted_LargeBag_0.png?v=1770234966&width=157",
+      "alt": "Assorted Flavors Sour Strikes 7.5oz Bag - USGM1007-9X",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/SourStrikes_Raspberry_LargeBag_0.png?v=1770235224&width=157",
+      "alt": "Raspberry Sour Strikes 7.5oz Bag - USGM1005-9X",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/MilkCarton_Chocolate_1.png?v=1758312578&width=157",
+      "alt": "Chocolate Milk 8oz Carton (6ct) - USCM1103",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Chocolate_Variety_3lb_Box.png?v=1770407475&width=157",
+      "alt": "Chocolate Variety Bulk Box",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/SamplerPack_2x_4b677e6c-1a70-4407-8687-adbdc5431b15.png?v=1731697145&width=157",
+      "alt": "Sampler Pack",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/MilkChocolate_35g_5ct_2x_1dd90a89-8c1f-4a3d-bd7e-8627a0b521f7.png?v=1763579926&width=157",
+      "alt": "Milk Chocolate Pack",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Milk-Crunch-5-Pack-PDP-Main.png?v=1744742328&width=157",
+      "alt": "Milk Crunch Pack",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/VarietyBag_12g_28ct_2x_bf27b629-df44-4aa8-9c1b-d25688ec49e6.png?v=1759269759&width=157",
+      "alt": "Snack-Size Variety Bag",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Adult-Wavy-Tee-black-back-model.png?v=1764178033&width=157",
+      "alt": "MB0332-BLK-SM MB0332-BLK-MD MB0332-BLK-LG MB0332-BLK-XL MB0332-BLK-2XL",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Adult-Retro-Hoodie-black-back-Model.png?v=1764178033&width=157",
+      "alt": "Feastables Retro Hoodie - Black",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Adult-Retro-Crew-Vintage-Brown-back-Model.png?v=1764018410&width=157",
+      "alt": "Feastables Retro Crew - Vintage Brown",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Youth-Y2K-Tee-black-back-Model.png?v=1764178033&width=157",
+      "alt": "MB0331-BLK-YS MB0331-BLK-YM MB0331-BLK-YL MB0331-BLK-YXL",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Two-Tone-Hat-Front-model.png?v=1764178033&width=157",
+      "alt": "Feastables Two Tone Hat - Cream / Khaki",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Chocolate_MarioGalaxyCocoaCrunch_60g.png?v=1776111170&width=157",
+      "alt": "Mario Galaxy Cocoa Crunch",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Cups_Eggs_Yoshi_2ct.png?v=1770752129&width=157",
+      "alt": "Yoshi Eggs",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/SourBoosts_Mario_StandardBag.png?v=1770756653&width=157",
+      "alt": "Mario Sour Boosts",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Flag-United-States-of-America.webp?v=1683068544&width=60",
+      "alt": "Flag: UNITED STATES",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Flag-United-States-of-America.webp?v=1683068544&width=32",
+      "alt": "Flag: UNITED STATES",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/download.png?v=1683068527&width=32",
+      "alt": "Flag: UNITED KINGDOM",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/640px-Flag_of_Ireland_svg.png?v=1741454450&width=32",
+      "alt": "Flag: IRELAND",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Flag-Germany_1.jpg?v=1741454538&width=32",
+      "alt": "Flag: GERMANY",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/640px-Flag_of_Austria_svg.png?v=1741454483&width=32",
+      "alt": "Flag: AUSTRIA",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/640px-Flag_of_France_svg.png?v=1741454550&width=32",
+      "alt": "Flag: FRANCE",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/640px-Flag_of_Spain_svg.png?v=1741454568&width=32",
+      "alt": "Flag: SPAIN",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Flag-Australia.webp?v=1689806978&width=32",
+      "alt": "Flag: AUSTRALIA",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/your-bag-text.svg?v=1705023389&width=1",
+      "alt": "YOUR BAG",
+      "has_alt": true
+    },
+    {
+      "src": "",
+      "alt": "",
+      "has_alt": false
+    },
+    {
+      "src": "",
+      "alt": "",
+      "has_alt": false
+    },
+    {
+      "src": "",
+      "alt": "",
+      "has_alt": false
+    },
+    {
+      "src": "",
+      "alt": "",
+      "has_alt": false
+    },
+    {
+      "src": "",
+      "alt": "",
+      "has_alt": false
+    },
+    {
+      "src": "",
+      "alt": "",
+      "has_alt": false
+    },
+    {
+      "src": "",
+      "alt": "",
+      "has_alt": false
+    },
+    {
+      "src": "",
+      "alt": "",
+      "has_alt": false
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/super-mario-hero-mobile.jpg?v=1772736822&width=480",
+      "alt": "Feastables & The Super Mario Galaxy Movie: Taste the galaxy! Limited edition treats made for The Super Mario Galaxy Movie!",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Chocolate_MarioGalaxyCocoaCrunch_60g.png?v=1776111170&width=600",
+      "alt": "Mario Galaxy Cocoa Crunch",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Chocolate_MarioGalaxyCocoaCrunch_60g_1.png?v=1770756016&width=600",
+      "alt": "card:hover",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Cups_Eggs_Yoshi_2ct.png?v=1770752129&width=600",
+      "alt": "Yoshi Eggs",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Cups_Eggs_Yoshi_1.png?v=1770752129&width=600",
+      "alt": "card:hover",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/SourBoosts_Mario_StandardBag.png?v=1770756653&width=600",
+      "alt": "Mario Sour Boosts",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/SourBoosts_Mario_1.png?v=1770756653&width=600",
+      "alt": "card:hover",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Chocolate_Variety_3lb_Box.png?v=1770407475&width=600",
+      "alt": "Chocolate Variety Bulk Box",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/holiday-snack-size-variety-bag-card-hover.png?v=1770669741&width=600",
+      "alt": "hidden card:hover",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/caramel-chocolate-card.png?v=1760114511&width=600",
+      "alt": "hidden card",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/caramel-chocolate-card-hover.png?v=1760114511&width=600",
+      "alt": "hidden card:hover",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/chocolate-milk-card.png?v=1760116577&width=600",
+      "alt": "hidden card",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/chocolate-milk-card-hover.png?v=1760116577&width=600",
+      "alt": "hidden card:hover",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/raspberry-sour-strikes-card.png?v=1770235224&width=600",
+      "alt": "hidden card",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/raspberry-sour-strikes-card-hover.png?v=1770235224&width=600",
+      "alt": "hidden card:hover",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/assorted-sour-strikes-card.png?v=1770669945&width=600",
+      "alt": "hidden card",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/assorted-sour-strikes-card-hover.png?v=1770669945&width=600",
+      "alt": "hidden card:hover",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/hazelnut-cup-product-card.png?v=1757613417&width=600",
+      "alt": "card hidden",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/hazelnut-cups-card-hover.png?v=1760116660&width=600",
+      "alt": "hidden card:hover",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/product-card-peanut-butter-cups.png?v=1772842146&width=600",
+      "alt": "hidden card",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/product-card-hover-peanut-butter-cups.png?v=1772842146&width=600",
+      "alt": "hidden card:hover",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/cookies-creme-chocolate-card.png?v=1760115635&width=600",
+      "alt": "hidden card",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/cookies-creme-chocolate-card-hover.png?v=1760115635&width=600",
+      "alt": "hidden card:hover",
+      "has_alt": true
+    },
+    {
+      "src": "",
+      "alt": "",
+      "has_alt": false
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/text-where-to-buy-mobile.svg?v=1724698771&width=400",
+      "alt": "Where To Buy",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/logo-walmart_1.svg?height=62&v=1724715341",
+      "alt": "Walmart",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/logo-7-eleven_70992c56-a728-43b6-b912-d2c47568fce5.png?height=62&v=1724715369",
+      "alt": "7-Eleven",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/logo-target_3_8d1e91ed-8100-4cea-b615-8fa6827c1c92.png?height=62&v=1724715446",
+      "alt": "Target",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/logo-kroger_1.svg?height=62&v=1724715341",
+      "alt": "Kroger",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/logo-sams-club_1_f64de15e-d4a9-4276-8351-c77f7fca5e2a.png?height=62&v=1724715478",
+      "alt": "Sam's Club",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/logo-albertsons_2.svg?height=62&v=1724715027",
+      "alt": "Albertsons",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/CostcoLogo_1.png?height=62&v=1755104871",
+      "alt": "Costco Wholesale",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/HomePage-EthicalSourcing-mobile.jpg?v=1750088938&width=480",
+      "alt": "On A Mission To  End Child Labor",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Feastables_Rebrand_Non_Tilted.png?height=200&v=1715198993",
+      "alt": "Feastables Wordmark",
+      "has_alt": true
+    },
+    {
+      "src": "https://cdn.shopify.com/s/files/1/0551/6060/2784/files/shopify-logo.svg?v=1710449969",
+      "alt": "Shopify",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Feastables_Rebrand_Non_Tilted.png?height=80&v=1715198993",
+      "alt": "Feastables Wordmark",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Popup-Background-Mobile.jpg?v=1751046946&width=480",
+      "alt": "",
+      "has_alt": false
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Feastables_Logo_2024.png?v=1696022323&width=500",
+      "alt": "MrBEAST Feastables",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/Feastables_Logo_2024.png?v=1696022323&width=500",
+      "alt": "MrBEAST Feastables",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/popup-email-header.svg?v=1750966579&width=500",
+      "alt": "GET FIRST DIBS",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/popup-email-header.svg?v=1750966579&width=500",
+      "alt": "GET FIRST DIBS",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/popup-sms-header.svg?v=1750974832&width=500",
+      "alt": "ALMOST THERE",
+      "has_alt": true
+    },
+    {
+      "src": "//feastables.com/cdn/shop/files/popup-end-header.svg?v=1750976980&width=500",
+      "alt": "YOU'RE IN!",
+      "has_alt": true
+    },
+    {
+      "src": "https://eu-west-1-wtb-tag-api.swaven.com/app/68d17edce807c4064d416a3c/track/view_page?v=1777125481175&rfr=&url=https%3A%2F%2Ffeastables.com%2F&url_pathname=%2F&pageId=b5b2c4c6-065a-457a-ab38-0610f24b746a&dnt=false&_utests=null&dntDefault=false&locale=en&countries=%5B%22US%22%2C%22CA%22%2C%22MX%22%5D&geoCountry=IN&country=IN&s_id=014be0e8-6415-4cdd-89ec-1f4c6cca10ac&s_ts=1777125479832&s_referrer=null&s_url=https%3A%2F%2Ffeastables.com%2F",
+      "alt": "",
+      "has_alt": false
+    }
+  ],
+  "missing_alt_count": 11,
+  "internal_links": [
+    "https://feastables.com/",
+    "https://feastables.com/products/mario-galaxy-cocoa-crunch-chocolate",
+    "https://feastables.com/products/cookies-creme",
+    "https://feastables.com/products/caramel-chocolate",
+    "https://feastables.com/products/milk-chocolate",
+    "https://feastables.com/products/milk-crunch-chocolate",
+    "https://feastables.com/products/peanut-butter-chocolate",
+    "https://feastables.com/products/almond-chocolate",
+    "https://feastables.com/products/dark-chocolate",
+    "https://feastables.com/products/dark-chocolate-sea-salt",
+    "https://feastables.com/products/yoshi-eggs",
+    "https://feastables.com/products/peanut-butter-cups",
+    "https://feastables.com/products/hazelnut-cups",
+    "https://feastables.com/products/mario-sour-boosts",
+    "https://feastables.com/products/assorted-flavors-sour-strikes",
+    "https://feastables.com/products/raspberry-sour-strikes",
+    "https://feastables.com/products/chocolate-milk",
+    "https://feastables.com/products/chocolate-variety-bulk-box",
+    "https://feastables.com/products/sampler-pack",
+    "https://feastables.com/products/milk-chocolate-pack",
+    "https://feastables.com/products/milk-crunch-pack",
+    "https://feastables.com/products/snack-size-variety-bag",
+    "https://feastables.com/products/feastables-wavy-tee",
+    "https://feastables.com/products/feastables-retro-hoodie-black",
+    "https://feastables.com/products/feastables-retro-crew-vintage-brown",
+    "https://feastables.com/products/youth-feastables-y2k-tee",
+    "https://feastables.com/products/feastables-two-tone-hat-cream-khaki",
+    "https://feastables.com/products/mario-galaxy-cocoa-crunch-chocolate",
+    "https://feastables.com/products/yoshi-eggs",
+    "https://feastables.com/products/mario-sour-boosts",
+    "https://feastables.com/pages/find-a-store",
+    "https://feastables.com/pages/our-cocoa-story",
+    "https://feastables.com/pages/ethicalsourcing",
+    "https://feastables.com/pages/better-peanut-butter",
+    "https://feastables.com/customer_authentication/redirect?locale=en&region_country=US",
+    "https://feastables.com",
+    "https://feastables.com/",
+    "https://feastables.com/collections/chocolate",
+    "https://feastables.com/collections/cups",
+    "https://feastables.com/collections/gummies",
+    "https://feastables.com/collections/milk",
+    "https://feastables.com/collections/bundles",
+    "https://feastables.com/collections/merch",
+    "https://feastables.com/collections/super-mario",
+    "https://feastables.com/products/mario-galaxy-cocoa-crunch-chocolate",
+    "https://feastables.com/products/cookies-creme",
+    "https://feastables.com/products/caramel-chocolate",
+    "https://feastables.com/products/milk-chocolate",
+    "https://feastables.com/products/milk-crunch-chocolate",
+    "https://feastables.com/products/peanut-butter-chocolate"
+  ],
+  "external_links": [
+    "https://uk.feastables.com/",
+    "https://ie.feastables.com",
+    "https://de.feastables.com",
+    "https://at.feastables.com",
+    "https://fr.feastables.com",
+    "https://es.feastables.com",
+    "https://aus.feastables.com",
+    "https://uk.feastables.com/",
+    "https://ie.feastables.com",
+    "https://de.feastables.com",
+    "https://at.feastables.com",
+    "https://fr.feastables.com",
+    "https://es.feastables.com",
+    "https://aus.feastables.com",
+    "https://uk.feastables.com/",
+    "https://ie.feastables.com",
+    "https://de.feastables.com",
+    "https://at.feastables.com",
+    "https://fr.feastables.com",
+    "https://es.feastables.com",
+    "https://aus.feastables.com",
+    "https://www.tiktok.com/@feastables",
+    "https://www.instagram.com/feastables",
+    "https://discord.com/invite/chhxWZK2MK",
+    "https://twitter.com/feastables",
+    "sms:70616?body=FEAST",
+    "https://preferences.feastables.com/privacy",
+    "https://preferences.feastables.com/form/deletion"
+  ],
+  "schema_markup": [],
+  "open_graph": {
+    "title": "Feastables",
+    "image": "https://cdn.shopify.com/s/files/1/0551/6060/2784/files/meta.jpg?v=1696550380",
+    "image:secure_url": "https://cdn.shopify.com/s/files/1/0551/6060/2784/files/meta.jpg?v=1696550380",
+    "image:width": "1280",
+    "image:height": "628"
+  },
+  "twitter_card": {},
+  "lang_attribute": "en",
+  "viewport_meta": "width=device-width,initial-scale=1",
+  "page_speed_hint": "5042ms",
+  "raw_html_path": "crawled_sites\\feastables_com.html",
+  "structured_fields_path": "crawled_sites\\feastables_com_fields.json"
+}

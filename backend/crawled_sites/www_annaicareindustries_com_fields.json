@@ -18,8 +18,8 @@
   ],
   "duplicate_h1": false,
   "heading_hierarchy_issues": true,
-  "word_count": 219,
-  "body_text_snippet": "No. 68, 4th Main Road, 1st Cross, Mariyal Nagar, Reddiyarpalayam, Puducherry - 605 010. +91 78250 59510 menu Home Products About Us Annai Care Industries Medical Equipment Distribution in Puducherry Your Trusted Partner in Medical Equipment Distribution At Annai Care Industries, we are committed to delivering high-quality medical equipment and healthcare solutions to hospitals, clinics, and healthcare professionals. Our mission is to ensure better healthcare accessibility through reliable and affordable medical supplies. Our Offerings \ud83d\udd39 Hospital Equipment \u2013 Advanced medical tools and devices for hospitals and clinics. \ud83d\udd39 Diagnostic Devices \u2013 High-precision equipment for accurate diagnosis. \ud83d\udd39 Surgical Instruments \u2013 A wide range of quality surgical tools. \ud83d\udd39 Laboratory Equipment \u2013 Essential devices for medical research and testing. Why choose the Annai Care Industries? \u2714 Quality Assurance \u2013 We provide only certified and tested medical equipment. \u2714 Affordable Pricing \u2013 Competitive rates for all our products. \u2714 Wide Distribution Network",
+  "word_count": 234,
+  "body_text_snippet": "No. 68, 4th Main Road, 1st Cross, Mariyal Nagar, Reddiyarpalayam, Puducherry - 605 010. +91 78250 59510 menu Home Medical Products Electronics Products Food Powders About Us Annai Care Industries Medical Equipment Distribution in Puducherry Your Trusted Partner in Medical & Electronics Distribution At Annai Care Industries, we are committed to delivering high-quality medical equipment and electronics solutions to hospitals, clinics, and businesses. Our mission is to ensure better accessibility through reliable and affordable supplies. Our Offerings \ud83d\udd39 Hospital Equipment \u2013 Advanced medical tools and devices for hospitals and clinics. \ud83d\udd39 Diagnostic Devices \u2013 High-precision equipment for accurate diagnosis. \ud83d\udd39 Surgical Instruments \u2013 A wide range of quality surgical tools. \ud83d\udd39 Laboratory Equipment \u2013 Essential devices for medical research and testing. \ud83d\udd39 Electronics Products \u2013 Reliable and modern electronic solutions. Why choose the Annai Care Industries? \u2714 Quality Assurance \u2013 We provide only certified and tested medical and electronic equipment.",
   "images": [
     {
       "src": ".\\assets\\images\\logo2.png",
@@ -37,6 +37,8 @@
     "https://www.annaicareindustries.com/index.php",
     "https://www.annaicareindustries.com/index.php",
     "https://www.annaicareindustries.com/products.php",
+    "https://www.annaicareindustries.com/electronics_products.php",
+    "https://www.annaicareindustries.com/food_powders.php",
     "https://www.annaicareindustries.com/about.php"
   ],
   "external_links": [],
@@ -45,6 +47,6 @@
   "twitter_card": {},
   "lang_attribute": "en",
   "viewport_meta": "width=device-width, initial-scale=1.0",
-  "page_speed_hint": "3453ms",
+  "page_speed_hint": "3117ms",
   "raw_html_path": "crawled_sites\\www_annaicareindustries_com.html"
 }

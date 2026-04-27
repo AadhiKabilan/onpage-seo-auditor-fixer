@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import {
   ArrowLeft, Brain, Sparkles, CheckCircle2, Loader2, XCircle,
   AlertTriangle, Lightbulb, Zap, Target, FileCode2, ChevronDown, ChevronUp,
-  Download, BarChart3
+  Download, BarChart3, Wifi, WifiOff
 } from 'lucide-react'
 
 const API = import.meta.env.VITE_API_URL || ''
@@ -184,6 +184,8 @@ export default function OptimizePage({ result, jobId, onBack, onApplyFixes }) {
   const [error, setError] = useState('')
   const [started, setStarted] = useState(false)
   const [selectedModel, setSelectedModel] = useState('llama3.2:3b')
+  const [llmMode, setLlmMode] = useState('offline')                    // 'offline' | 'online'
+  const [onlineModel, setOnlineModel] = useState('z-ai/glm-4.5-air:free')
 
   const DEMO_AGENT_DELAY = 2000 // 2s per agent visual delay
 
@@ -201,7 +203,11 @@ export default function OptimizePage({ result, jobId, onBack, onApplyFixes }) {
       const callPromise = fetch(`${API}/api/optimize/${jobId}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ model: selectedModel }),
+        body: JSON.stringify({
+          model: selectedModel,
+          llm_mode: llmMode,
+          online_model: onlineModel,
+        }),
       })
 
       // Animate agents while waiting — 2s demo delay each
@@ -298,19 +304,70 @@ export default function OptimizePage({ result, jobId, onBack, onApplyFixes }) {
             </div>
           </div>
 
-          {/* Model selector */}
+          {/* Model / provider selector */}
           {!started && (
-            <div className="glass rounded-xl p-5">
-              <label className="text-xs font-semibold text-ink-400 uppercase tracking-widest block mb-3">Ollama Model</label>
-              <div className="flex gap-2 flex-wrap">
-                {['llama3.2:3b', 'llama3.1:8b', 'mistral:7b', 'mistral-nemo'].map(m => (
-                  <button key={m} onClick={() => setSelectedModel(m)}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-all
-                      ${selectedModel === m ? 'bg-purple-500/30 border border-purple-500/50 text-purple-200' : 'glass glass-hover text-ink-400'}`}
-                  >{m}</button>
-                ))}
+            <div className="glass rounded-xl p-5 space-y-4">
+              {/* Mode toggle */}
+              <div>
+                <label className="text-xs font-semibold text-ink-400 uppercase tracking-widest block mb-3">AI Provider</label>
+                <div className="flex gap-2">
+                  <button onClick={() => setLlmMode('offline')}
+                    className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all border
+                      ${llmMode === 'offline'
+                        ? 'bg-brand-500/20 border-brand-500/50 text-brand-200'
+                        : 'glass glass-hover border-white/5 text-ink-400'}`}>
+                    <WifiOff size={14} /> Offline (Ollama)
+                  </button>
+                  <div className={`p-4 rounded-xl border cursor-pointer transition-all ${
+                    llmMode === 'online' 
+                    ? 'border-emerald-500 bg-emerald-50 text-emerald-900' 
+                    : 'border-white/10 bg-black/20 hover:bg-black/30'
+                  }`} onClick={() => setLlmMode('online')}>
+                    <div className="flex justify-between items-center mb-1">
+                      <span className="font-semibold flex items-center gap-2">
+                        <Wifi size={14} /> Online (Hugging Face)
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <p className="text-xs text-ink-600 mt-2">
+                  {llmMode === 'online'
+                    ? <span>Uses <span className="text-emerald-400">Hugging Face API</span> — much faster, requires internet</span>
+                    : <span>Uses local <span className="text-brand-400">Ollama</span> — private, no internet required</span>}
+                </p>
               </div>
-              <p className="text-xs text-ink-600 mt-2">Make sure Ollama is running: <code className="text-ink-400">ollama serve</code></p>
+
+              {/* Model list — changes by mode */}
+              {llmMode === 'offline' ? (
+                <div>
+                  <label className="text-xs font-semibold text-ink-400 uppercase tracking-widest block mb-3">Ollama Model</label>
+                  <div className="flex gap-2 flex-wrap">
+                    {['qwen2.5-coder:7b', 'qwen3-vl:8b', 'llama3.2:3b', 'llama2:7b'].map(m => (
+                      <button key={m} onClick={() => setSelectedModel(m)}
+                        className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-all
+                          ${selectedModel === m ? 'bg-purple-500/30 border border-purple-500/50 text-purple-200' : 'glass glass-hover text-ink-400'}`}
+                      >{m}</button>
+                    ))}
+                  </div>
+                  <p className="text-xs text-ink-600 mt-2">Make sure Ollama is running: <code className="text-ink-400">ollama serve</code></p>
+                </div>
+              ) : (
+                <div>
+                  <label className="text-xs font-semibold text-ink-400 uppercase tracking-widest block mb-3">Hugging Face Model</label>
+                  <div className="flex gap-2 flex-wrap">
+                    {[
+                      'google/gemma-4-31B-it:fastest',
+                      'meta-llama/Llama-3.2-11B-Vision-Instruct'
+                    ].map(m => (
+                      <button key={m} onClick={() => setOnlineModel(m)}
+                        className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-all
+                          ${onlineModel === m ? 'bg-emerald-500/30 border border-emerald-500/50 text-emerald-200' : 'glass glass-hover text-ink-400'}`}
+                      >{m.split('/').pop()}</button>
+                    ))}
+                  </div>
+                  <p className="text-xs text-ink-600 mt-2">Key loaded from <code className="text-ink-400">HF_TOKEN</code> env var or <code className="text-ink-400">hugging face key.txt</code></p>
+                </div>
+              )}
             </div>
           )}
 

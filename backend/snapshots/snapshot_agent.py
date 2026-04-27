@@ -618,7 +618,7 @@ class SnapshotAgent:
         with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
             for fpath in source_dir.rglob("*"):
                 if fpath.is_file():
-                    zf.write(fpath, fpath.relative_to(source_dir.parent))
+                    zf.write(fpath, fpath.relative_to(source_dir))
 
     # ── Fallback: no Playwright ───────────────────────────────────────────────
 
